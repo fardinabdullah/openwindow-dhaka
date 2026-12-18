@@ -25,3 +25,30 @@ One short entry per phase: date, what was done, key results, open questions.
 - Which monitor has the longest clean PM2.5 record (US Embassy via OpenAQ?)
 - Are *past* CAMS forecasts downloadable, or must we start archiving them now?
 - Bangla tagline: draft "আজ কি জানালা খুলবেন?" — please check it sounds natural.
+
+## 2026-12-18 — Phase 1: Explore data sources
+
+**Done**
+- `src/openwindow/sources.py`: download helpers (US Embassy CSV, Open-Meteo
+  weather archive, CAMS archive + forecast) with automatic retries;
+  `explore.py`: coverage and comparison helpers; settings in `configs/sources.yaml`.
+- `notebooks/01_explore_sources.ipynb` + figures `docs/figures/01_*.png`.
+- `docs/data_sources.md`: source table, problems, recommendation.
+- 8 tests pass (config, parsing, time zones, coverage).
+
+**Key results**
+- US Embassy PM2.5: 2016-03 → 2025-03-24, ~75,000 valid hours. **Public feed
+  stopped in March 2025** (State Dept. budget cut): good for training, no live data.
+- Data problems for Phase 3: stuck sensor ~985 µg/m³ (Aug–Oct 2018), negative
+  values, 6 duplicate timestamps, big gaps in 2016 and 2018, 12-hour time labels.
+- Weather (ERA5 via Open-Meteo): complete for 2016–2025.
+- CAMS (Open-Meteo, Aug 2022+): corr 0.70 with the embassy, but **55 µg/m³ too
+  low on average** (−128 in January). → Phase 5 must include a bias-corrected
+  CAMS baseline, or our model will look too good.
+- Past CAMS forecasts at fixed lead times: NOT in Open-Meteo; available in the
+  Copernicus ADS archive (2015+). We archive our own daily from Phase 2.
+
+**Open questions / reminders (skipped for now on request)**
+- [ ] Get an **OpenAQ API key** (explore.openaq.org/register) → put it in `.env`
+      → check which Dhaka stations are live. Needed for "current PM2.5" in the app.
+- [ ] Decide on a **Copernicus ADS account** for true past CAMS forecasts (paper).

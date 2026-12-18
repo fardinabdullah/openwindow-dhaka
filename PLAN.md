@@ -21,17 +21,17 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
       push, and one GitHub Issue per phase.
 
 ## Phase 1 — Explore data sources
-- [ ] Research current free sources and their access, limits, keys and terms:
+- [x] Research current free sources and their access, limits, keys and terms:
       - Air quality: hourly PM2.5 for Dhaka (e.g. OpenAQ, which includes the
         US Embassy Dhaka monitor; Bangladesh DoE stations if accessible).
       - Weather history and forecasts: Open-Meteo (archive + forecast API),
         NASA POWER as a backup.
       - Air-quality forecasts: CAMS (e.g. through the Open-Meteo air-quality API).
-- [ ] `notebooks/01_explore_sources.ipynb`: small test downloads, plots,
+- [x] `notebooks/01_explore_sources.ipynb`: small test downloads, plots,
       coverage (which years, how many missing hours).
-- [ ] `docs/data_sources.md`: a table of sources, variables, time range,
+- [x] `docs/data_sources.md`: a table of sources, variables, time range,
       resolution, licence, and their problems. Recommend which to use.
-- [ ] Check whether PAST CAMS forecasts are available. If not, we must start
+- [x] Check whether PAST CAMS forecasts are available. If not, we must start
       saving them every day from now (Phase 2), so we can compare later.
 
 ## Phase 2 — Data collection and daily collector
