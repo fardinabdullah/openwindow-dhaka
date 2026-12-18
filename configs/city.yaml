@@ -1,0 +1,7 @@
+# City settings. Code reads these; nothing is hard-coded.
+name: Dhaka
+display_name: OpenWindow Dhaka
+timezone: Asia/Dhaka
+latitude: 23.8103
+longitude: 90.4125
+forecast_horizons_hours: [1, 6, 24, 48, 72]

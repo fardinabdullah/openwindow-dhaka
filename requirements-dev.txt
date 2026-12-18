@@ -1,0 +1,5 @@
+# Pinned development tools. Install with: pip install -r requirements.txt -r requirements-dev.txt
+pytest==9.2.0
+ruff==0.17.8
+pre_commit==4.7.0
+nbstripout==0.9.2

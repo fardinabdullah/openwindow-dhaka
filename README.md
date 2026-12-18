@@ -1,0 +1,33 @@
+# OpenWindow Dhaka 🪟
+
+**"Should I open my window today?"** · *আজ কি জানালা খুলবেন?*
+
+Current conditions and 1–3 day forecasts of air quality (PM2.5 / AQI),
+weather and heat stress for Dhaka, Bangladesh, turned into simple health
+advice in English and Bangla.
+
+> ⚠️ Student project. Not an official warning service.
+
+**Status:** Phase 0 — design and setup. See [`PLAN.md`](PLAN.md),
+[`PROGRESS.md`](PROGRESS.md) and the design in [`docs/design.md`](docs/design.md).
+
+## Run it locally
+
+```bash
+py -3.12 -m venv .venv
+.venv\Scripts\activate          # Windows (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt -r requirements-dev.txt
+pip install -e . --no-deps
+pre-commit install
+pytest
+```
+
+## Research question
+
+Can a local machine-learning model forecast Dhaka's PM2.5 better than the
+global CAMS forecast and simple baselines, and for which horizons and seasons?
+
+## Licence
+
+Code: MIT. Data sources keep their own licences (listed in `docs/` from Phase 1).
+Built with AI assistance (Claude).
