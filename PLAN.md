@@ -84,13 +84,13 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
       Explain why in the README.
 
 ## Phase 6 — Advice engine
-- [ ] `src/openwindow/advice.py`: turn AQI, heat index and rain into simple
+- [x] `src/openwindow/advice.py`: turn AQI, heat index and rain into simple
       advice for groups: everyone, children, older people, people with asthma
       or heart disease, outdoor workers.
-- [ ] "Best hours to go outside today" from the hourly forecast.
-- [ ] Based on US EPA AQI categories, WHO guidance and standard heat index
+- [x] "Best hours to go outside today" from the hourly forecast.
+- [x] Based on US EPA AQI categories, WHO guidance and standard heat index
       categories, cited in `docs/advice_sources.md`.
-- [ ] Every message in English and Bangla. Tests for the category boundaries.
+- [x] Every message in English and Bangla. Tests for the category boundaries.
 
 ## Phase 7 — Dashboard
 - [ ] Streamlit app:

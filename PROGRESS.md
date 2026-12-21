@@ -193,3 +193,23 @@ One short entry per phase: date, what was done, key results, open questions.
 **Open questions**
 - [ ] ADS account: true past CAMS forecasts for the paper.
 - [ ] OpenAQ key: live PM2.5 for the app, and a check of the model on that monitor.
+
+## 2026-12-22 — Phase 6: Advice engine
+
+**Done**
+- `advice.py`: AQI, NowCast, window answer, advice for 5 groups, extra warnings, best hours.
+- `configs/advice.yaml`: all texts in English and Bangla. `docs/advice_sources.md`: sources and limits.
+- 165 tests pass: every category boundary, both languages, best hours.
+
+**Decisions**
+- No mask advice (WHO: too little evidence for the public). Only 999 as emergency number.
+- The window rule and the common risk scale for air and heat are our own, and we say so.
+
+**Key results**
+- Past days, 2021 to 2023: best hours start around 13:00 in January and 06:00 in July.
+- January: 131 µg/m³ in the best hours, 187 over the whole day.
+
+**Open questions**
+- [ ] Fardin (and one or two other people) to check the Bangla texts.
+- [ ] Phase 7 needs a forecast for EVERY hour up to 72. The tested model has only 1, 6, 24, 48 and 72 h.
+- [ ] OpenAQ key: needed for the live values in the app.

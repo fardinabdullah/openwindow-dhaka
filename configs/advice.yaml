@@ -1,0 +1,128 @@
+# Health advice: rules and texts (Phase 6). Sources: docs/advice_sources.md.
+# To correct a text, change it here. No code is needed. Keep "en" and "bn" together.
+
+aqi_index_upper: [50, 100, 150, 200, 300, 500]    # same order as aqi_upper in eda.yaml
+pm25_at_500: 325.4
+
+# One risk scale from 0 (none) to 5 (extreme), to compare air with heat.
+# The categories are official. Putting them on one scale is OUR choice.
+air_risk: {Good: 0, Moderate: 1, Unhealthy for sensitive groups: 2, Unhealthy: 3,
+           Very unhealthy: 4, Hazardous: 5}
+heat_risk: {No warning: 0, Caution: 1, Extreme caution: 2, Danger: 4, Extreme danger: 5}
+
+rain_mm: 0.5                      # rain in one hour that counts as "raining"
+outside_hours: [6, 21]            # best hours are looked for between 06:00 and 21:00
+search_hours: 24                  # and only in the next 24 hours
+outside_length_h: 3
+airing_length_h: 2
+
+names:
+  Good: {en: Good, bn: ভালো}
+  Moderate: {en: Moderate, bn: মাঝারি}
+  Unhealthy for sensitive groups: {en: Unhealthy for sensitive groups, bn: সংবেদনশীল মানুষের জন্য অস্বাস্থ্যকর}
+  Unhealthy: {en: Unhealthy, bn: অস্বাস্থ্যকর}
+  Very unhealthy: {en: Very unhealthy, bn: খুব অস্বাস্থ্যকর}
+  Hazardous: {en: Hazardous, bn: দুর্যোগপূর্ণ}
+  No warning: {en: No heat warning, bn: গরমের সতর্কতা নেই}
+  Caution: {en: Caution, bn: সাবধান}
+  Extreme caution: {en: Extreme caution, bn: অতিরিক্ত সাবধান}
+  Danger: {en: Danger, bn: বিপজ্জনক}
+  Extreme danger: {en: Extreme danger, bn: চরম বিপজ্জনক}
+
+groups:
+  everyone: {en: Everyone, bn: সবার জন্য}
+  children: {en: Children, bn: শিশু}
+  older: {en: Older people, bn: বয়স্ক মানুষ}
+  asthma_heart: {en: People with asthma or heart disease, bn: হাঁপানি বা হৃদরোগী}
+  outdoor_workers: {en: Outdoor workers, bn: বাইরে কাজ করেন যাঁরা}
+
+air:
+  everyone:
+    Good: {en: It is a great time to be active outside., bn: বাইরে হাঁটা বা খেলাধুলার জন্য খুব ভালো সময়।}
+    Moderate: {en: It is fine to be active outside., bn: বাইরে স্বাভাবিক কাজ ও ব্যায়াম করা যায়।}
+    Unhealthy for sensitive groups: {en: "Most people can be outside as usual. Take it easier if you cough or feel short of breath.", bn: "বেশির ভাগ মানুষ স্বাভাবিকভাবে বাইরে যেতে পারেন। কাশি বা শ্বাসকষ্ট হলে পরিশ্রম কমান।"}
+    Unhealthy: {en: Make long or hard activity outside shorter. Take more breaks., bn: বাইরে দীর্ঘ বা ভারী পরিশ্রম কমান। বেশি বিরতি নিন।}
+    Very unhealthy: {en: Avoid long or hard activity outside. Move it indoors or to a better time., bn: "বাইরে দীর্ঘ বা ভারী পরিশ্রম এড়িয়ে চলুন। ঘরের ভেতরে বা অন্য সময়ে করুন।"}
+    Hazardous: {en: Avoid all physical activity outside., bn: বাইরে সব ধরনের শারীরিক পরিশ্রম এড়িয়ে চলুন।}
+  children:
+    Good: {en: Children can play outside., bn: শিশুরা বাইরে খেলতে পারে।}
+    Moderate: {en: Children can play outside. Let them rest if they cough or feel short of breath., bn: শিশুরা বাইরে খেলতে পারে। কাশি বা শ্বাসকষ্ট হলে বিশ্রাম দিন।}
+    Unhealthy for sensitive groups: {en: "Keep play outside shorter and lighter, with more breaks.", bn: "বাইরে কম সময় ও হালকা খেলা ভালো, মাঝে মাঝে বিরতি দিন।"}
+    Unhealthy: {en: Avoid long or hard play outside. Play indoors if possible., bn: বাইরে দীর্ঘ বা দৌড়ঝাঁপের খেলা এড়িয়ে চলুন। সম্ভব হলে ঘরে খেলতে দিন।}
+    Very unhealthy: {en: No sport or active play outside. Play indoors., bn: বাইরে খেলাধুলা নয়। ঘরের ভেতরে খেলতে দিন।}
+    Hazardous: {en: Stay indoors and play quietly., bn: ঘরে থাকুক এবং শান্ত খেলা খেলুক।}
+  older:
+    Good: {en: It is a great time for a walk., bn: হাঁটতে বের হওয়ার খুব ভালো সময়।}
+    Moderate: {en: A walk is fine. Rest if you cough or feel short of breath., bn: হাঁটতে পারেন। কাশি বা শ্বাসকষ্ট হলে বিশ্রাম নিন।}
+    Unhealthy for sensitive groups: {en: Keep walks shorter and slower. Take more breaks., bn: "কম সময় ধরে, ধীরে হাঁটুন। বেশি বিরতি নিন।"}
+    Unhealthy: {en: Avoid long or hard activity outside. Do it indoors if possible., bn: বাইরে দীর্ঘ বা ভারী পরিশ্রম এড়িয়ে চলুন। সম্ভব হলে ঘরে করুন।}
+    Very unhealthy: {en: Avoid all physical activity outside. Wait for better air., bn: বাইরে সব ধরনের পরিশ্রম এড়িয়ে চলুন। বাতাস ভালো হওয়া পর্যন্ত অপেক্ষা করুন।}
+    Hazardous: {en: Stay indoors and keep your activity light., bn: ঘরে থাকুন এবং শুধু হালকা কাজ করুন।}
+  asthma_heart:
+    Good: {en: It is a good time to be outside., bn: বাইরে যাওয়ার জন্য ভালো সময়।}
+    Moderate: {en: "If you are very sensitive, keep activity outside shorter and lighter.", bn: "বেশি সংবেদনশীল হলে বাইরে কম সময়, হালকা কাজ করুন।"}
+    Unhealthy for sensitive groups: {en: Keep activity outside shorter and lighter. Keep your quick-relief medicine with you., bn: "বাইরে কম সময়, হালকা কাজ করুন। দ্রুত আরামের ওষুধ (যেমন ইনহেলার) সঙ্গে রাখুন।"}
+    Unhealthy: {en: Avoid long or hard activity outside. Follow your doctor's plan and keep your quick-relief medicine with you., bn: "বাইরে দীর্ঘ বা ভারী পরিশ্রম এড়িয়ে চলুন। ডাক্তারের পরামর্শ মেনে চলুন, দ্রুত আরামের ওষুধ সঙ্গে রাখুন।"}
+    Very unhealthy: {en: Avoid all physical activity outside. Follow your doctor's plan and keep your quick-relief medicine with you., bn: "বাইরে সব ধরনের পরিশ্রম এড়িয়ে চলুন। ডাক্তারের পরামর্শ মেনে চলুন, দ্রুত আরামের ওষুধ সঙ্গে রাখুন।"}
+    Hazardous: {en: Stay indoors and keep your activity light. Keep your quick-relief medicine close., bn: ঘরে থাকুন এবং শুধু হালকা কাজ করুন। দ্রুত আরামের ওষুধ হাতের কাছে রাখুন।}
+  outdoor_workers:
+    Good: {en: The air is good for work outside., bn: বাইরে কাজের জন্য বাতাস ভালো।}
+    Moderate: {en: Work outside is fine. Rest if you cough or feel short of breath., bn: বাইরে কাজ করা যায়। কাশি বা শ্বাসকষ্ট হলে বিশ্রাম নিন।}
+    Unhealthy for sensitive groups: {en: Take more breaks. Stay away from heavy traffic when you can., bn: বেশি বিরতি নিন। সম্ভব হলে ব্যস্ত রাস্তা থেকে দূরে থাকুন।}
+    Unhealthy: {en: "If you can, do heavy work at a better time. Take more breaks, away from traffic.", bn: "সম্ভব হলে ভারী কাজ অন্য সময়ে করুন। রাস্তা থেকে দূরে, বেশি বিরতি নিন।"}
+    Very unhealthy: {en: "If you can, move heavy work to a better time. Work slower, with many breaks away from traffic.", bn: "সম্ভব হলে ভারী কাজ ভালো সময়ে সরিয়ে নিন। ধীরে কাজ করুন, রাস্তা থেকে দূরে বারবার বিরতি নিন।"}
+    Hazardous: {en: "Stop heavy work outside if you can. If not, keep it short and rest indoors.", bn: "সম্ভব হলে বাইরে ভারী কাজ বন্ধ রাখুন। না পারলে কম সময় কাজ করুন, ঘরের ভেতরে বিশ্রাম নিন।"}
+
+heat:                             # nothing is said when there is no heat warning
+  everyone:
+    Caution: {en: Drink water regularly., bn: নিয়মিত পানি পান করুন।}
+    Extreme caution: {en: Drink water every hour. Avoid hard activity in the sun., bn: প্রতি ঘণ্টায় পানি পান করুন। রোদে ভারী পরিশ্রম এড়িয়ে চলুন।}
+    Danger: {en: Avoid the sun and hard activity. Spend a few hours in a cool place. Drink water every hour., bn: রোদ ও ভারী পরিশ্রম এড়িয়ে চলুন। কয়েক ঘণ্টা ঠান্ডা জায়গায় থাকুন। প্রতি ঘণ্টায় পানি পান করুন।}
+    Extreme danger: {en: Do not stay in the heat. Go to a cool place now and drink water., bn: গরমে থাকবেন না। এখনই ঠান্ডা জায়গায় যান এবং পানি পান করুন।}
+  children:
+    Caution: {en: Give children water often., bn: শিশুদের বারবার পানি দিন।}
+    Extreme caution: {en: Keep children in the shade and give them water often., bn: শিশুদের ছায়ায় রাখুন এবং বারবার পানি দিন।}
+    Danger: {en: Keep children out of the midday sun. Never leave a child in a parked car., bn: শিশুদের দুপুরের রোদ থেকে দূরে রাখুন। বন্ধ গাড়িতে শিশুকে কখনো একা রাখবেন না।}
+    Extreme danger: {en: Keep children in a cool place. Never leave a child in a parked car., bn: শিশুদের ঠান্ডা জায়গায় রাখুন। বন্ধ গাড়িতে শিশুকে কখনো একা রাখবেন না।}
+  older:
+    Caution: {en: "Drink water, even if you are not very thirsty.", bn: "তেষ্টা কম পেলেও পানি পান করুন।"}
+    Extreme caution: {en: Stay in the shade and rest often., bn: ছায়ায় থাকুন এবং বারবার বিশ্রাম নিন।}
+    Danger: {en: "Stay in a cool place. Families: check on older people who live alone.", bn: "ঠান্ডা জায়গায় থাকুন। পরিবারের সদস্যরা একা থাকা বয়স্কদের খোঁজ নিন।"}
+    Extreme danger: {en: Stay in a cool place. Someone should stay with you or check on you often., bn: "ঠান্ডা জায়গায় থাকুন। কেউ যেন সঙ্গে থাকেন বা বারবার খোঁজ নেন।"}
+  asthma_heart:
+    Caution: {en: Drink water regularly and rest when you are tired., bn: "নিয়মিত পানি পান করুন, ক্লান্ত হলে বিশ্রাম নিন।"}
+    Extreme caution: {en: Avoid hard activity in the heat. It puts extra stress on the heart., bn: গরমে ভারী পরিশ্রম এড়িয়ে চলুন। এতে হৃদ্‌যন্ত্রের ওপর বাড়তি চাপ পড়ে।}
+    Danger: {en: Stay in a cool place. Heat puts extra stress on the heart., bn: ঠান্ডা জায়গায় থাকুন। গরমে হৃদ্‌যন্ত্রের ওপর বাড়তি চাপ পড়ে।}
+    Extreme danger: {en: Stay in a cool place and do not go out in the heat., bn: "ঠান্ডা জায়গায় থাকুন, গরমে বাইরে যাবেন না।"}
+  outdoor_workers:
+    Caution: {en: Drink water and rest in the shade., bn: পানি পান করুন এবং ছায়ায় বিশ্রাম নিন।}
+    Extreme caution: {en: "Drink water every hour, even if you are not thirsty. Rest often in the shade.", bn: "তেষ্টা না পেলেও প্রতি ঘণ্টায় পানি পান করুন। ছায়ায় বারবার বিশ্রাম নিন।"}
+    Danger: {en: Do heavy work early in the morning or late in the day. Take long breaks in the shade and drink water every hour., bn: "ভারী কাজ ভোরে বা বিকেলের পরে করুন। ছায়ায় লম্বা বিরতি নিন, প্রতি ঘণ্টায় পানি পান করুন।"}
+    Extreme danger: {en: Stop heavy work outside until it is cooler. Rest in a cool place and drink water., bn: "তাপ না কমা পর্যন্ত বাইরে ভারী কাজ বন্ধ রাখুন। ঠান্ডা জায়গায় বিশ্রাম নিন, পানি পান করুন।"}
+
+window:
+  open: {en: "Yes, you can open your window.", bn: "হ্যাঁ, জানালা খুলতে পারেন।"}
+  short: {en: "Only for a short time. Children, older people and people with asthma or heart disease should keep it closed.", bn: "অল্প সময়ের জন্য খুলতে পারেন। শিশু, বয়স্ক এবং হাঁপানি বা হৃদরোগী থাকলে বন্ধ রাখা ভালো।"}
+  closed: {en: "Better keep it closed. The air outside is polluted.", bn: "জানালা বন্ধ রাখা ভালো। বাইরের বাতাস দূষিত।"}
+  rain: {en: "The air is fine, but it is raining. Open the window after the rain.", bn: "বাতাস ঠিক আছে, তবে বৃষ্টি হচ্ছে। বৃষ্টি থামলে জানালা খুলুন।"}
+  hot: {en: "The air is fine, but it is very hot outside. Keep the sun out and open the window after dark, when it is cooler.", bn: "বাতাস ঠিক আছে, তবে বাইরে খুব গরম। রোদ ঢুকতে দেবেন না, সন্ধ্যার পর ঠান্ডা হলে জানালা খুলুন।"}
+  unknown: {en: "We cannot say now, because there is no recent air data.", bn: "এখন বলা যাচ্ছে না, কারণ বাতাসের সাম্প্রতিক তথ্য নেই।"}
+
+notes:
+  indoor: {en: "Keep indoor air clean too: do not smoke or burn incense inside, and let cooking smoke out.", bn: "ঘরের বাতাসও পরিষ্কার রাখুন: ঘরে ধূমপান করবেন না, আগরবাতি বা কয়েল জ্বালাবেন না, রান্নার ধোঁয়া বের হতে দিন।"}
+  closed_and_hot: {en: Do not stay in a hot closed room. Go to a cooler place. Heat can be more dangerous than the air., bn: "বন্ধ গরম ঘরে থাকবেন না, ঠান্ডা জায়গায় যান। দূষিত বাতাসের চেয়ে গরম বেশি বিপজ্জনক হতে পারে।"}
+  could_be_worse: {en: "The air could get worse than expected: up to \"{name}\".", bn: "বাতাস ধারণার চেয়ে খারাপ হতে পারে: \"{name}\" পর্যন্ত।"}
+  heat_stroke: {en: "Confusion, fainting or very hot skin in the heat can be heat stroke. Call 999, move the person to a cool place and cool the body with wet cloths. Do not give drinks.", bn: "গরমে বিভ্রান্তি, জ্ঞান হারানো বা শরীর খুব গরম হওয়া হিট স্ট্রোকের লক্ষণ হতে পারে। ৯৯৯ নম্বরে ফোন করুন, রোগীকে ঠান্ডা জায়গায় নিন এবং ভেজা কাপড় দিয়ে শরীর ঠান্ডা করুন। কিছু পান করাবেন না।"}
+  heart_signs: {en: "People with heart disease: fast heartbeat, shortness of breath or unusual tiredness can be serious. Contact a doctor.", bn: "হৃদরোগীদের জন্য: বুক ধড়ফড়, শ্বাসকষ্ট বা অস্বাভাবিক ক্লান্তি গুরুতর হতে পারে। ডাক্তারের সঙ্গে যোগাযোগ করুন।"}
+  no_air: {en: There is no recent air quality data. This advice is only about heat., bn: বাতাসের সাম্প্রতিক তথ্য নেই। এই পরামর্শ শুধু গরম নিয়ে।}
+
+best:                             # {start} and {end} are filled in, for example 14:00
+  good: {en: "Best time outside: {start} to {end}.", bn: "বাইরে যাওয়ার সবচেয়ে ভালো সময়: {start} থেকে {end}।"}
+  careful: {en: "Best time outside: {start} to {end}. Children, older people and people with asthma or heart disease should keep it short.", bn: "বাইরে যাওয়ার সবচেয়ে ভালো সময়: {start} থেকে {end}। শিশু, বয়স্ক এবং হাঁপানি বা হৃদরোগীরা কম সময় থাকুন।"}
+  least_bad: {en: "No good time in the next 24 hours. The least bad time is {start} to {end}. Keep it short.", bn: "আগামী ২৪ ঘণ্টায় ভালো সময় নেই। তুলনামূলক কম খারাপ সময় {start} থেকে {end}। কম সময় থাকুন।"}
+  avoid: {en: "Avoid activity outside in the next 24 hours. If you must go out, {start} to {end} is the least bad time.", bn: "আগামী ২৪ ঘণ্টা বাইরে পরিশ্রম এড়িয়ে চলুন। যেতেই হলে {start} থেকে {end} তুলনামূলক কম খারাপ সময়।"}
+  none: {en: We cannot find the best time now., bn: এখন ভালো সময় বলা যাচ্ছে না।}
+  tomorrow: {en: tomorrow, bn: আগামীকাল}
+  rain: {en: Rain is likely at this time., bn: এ সময় বৃষ্টি হতে পারে।}
+
+disclaimer: {en: Student project. Not an official warning service., bn: "এটি একটি শিক্ষার্থী প্রকল্প, সরকারি সতর্কতা সেবা নয়।"}
