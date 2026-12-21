@@ -1,0 +1,54 @@
+name: Daily update
+
+on:
+  schedule:
+    # 23:07 UTC = 05:07 in Dhaka (UTC+6). GitHub may start it some minutes late.
+    # The CAMS 12 UTC forecast is ready at about 21:45 UTC.
+    - cron: "7 23 * * *"
+  workflow_dispatch: # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write # needed to push to the data branch
+
+concurrency:
+  group: daily-update # never two runs at the same time
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Get the data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Collect today's forecasts
+        run: python -m openwindow.collect daily --out data-branch/daily
+      - name: Save to the data branch
+        # Runs even if one source failed, so the other files are kept.
+        # The job still shows as failed, and GitHub sends an email.
+        if: ${{ !cancelled() }}
+        working-directory: data-branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to save"
+            exit 0
+          fi
+          git commit -m "data: daily collection $(TZ=Asia/Dhaka date +%F)"
+          git push
