@@ -72,7 +72,7 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
       LSTM only if it clearly helps.
 - [x] Features: past PM2.5 lags and rolling means, time of day, day of week,
       season, holidays, and weather FORECASTS (not observed future weather).
-- [ ] (validation done, final test waiting for OK) Time-based train / validation / test split and rolling-origin
+- [x] Time-based train / validation / test split and rolling-origin
       (walk-forward) validation. Test period used once.
 - [x] Prediction intervals with quantile regression, so users see uncertainty.
 - [x] Metrics: MAE, RMSE, skill score vs persistence and vs CAMS,

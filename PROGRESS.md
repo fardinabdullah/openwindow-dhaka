@@ -165,3 +165,31 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] OK to run the final test? It works only once.
 - [ ] ADS account: true past CAMS forecasts would make the paper stronger.
 - [ ] OpenAQ key: needed for live PM2.5 in the app.
+
+## 2026-12-22 — Phase 5: Final test (run once, Phase 5 finished)
+
+**Done**
+- Final test on January 2024 to March 2025 with the frozen code of commit `6f81449`.
+  `docs/results/test_opened.txt` records it, and the program refuses a second run.
+
+**Key results** (mean absolute error in µg/m³)
+
+| | 1 h | 24 h | 72 h |
+|---|---|---|---|
+| LightGBM | 17.5 | 32.2 | 34.5 |
+| Linear regression | 18.7 | 35.0 | 38.9 |
+| Same as now | 19.3 | 42.3 | 50.9 |
+| CAMS corrected | 37.8 | 37.7 | 38.6 |
+| CAMS | 59.2 | 58.9 | 58.6 |
+
+- Better than every baseline and CAMS at every horizon. Close to the validation results.
+- At 1 h the version without weather is just as good (17.3).
+- Not better than corrected CAMS after the monsoon at 48 and 72 h (uncertain: one season).
+- Peaks above 225 are still predicted about 100 too low.
+- The 80 % range held 79 to 82 %.
+
+**Rule from now on:** do not change the model to improve this score. A changed model needs new test data.
+
+**Open questions**
+- [ ] ADS account: true past CAMS forecasts for the paper.
+- [ ] OpenAQ key: live PM2.5 for the app, and a check of the model on that monitor.

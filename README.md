@@ -8,7 +8,8 @@ advice in English and Bangla.
 
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 5 — forecast model validated on 2021–2023, final test not run yet:
+**Status:** Phase 5 done. On 15 months of unseen data, our model beat CAMS and all simple
+baselines on average at 1 to 72 hours, but it misses sudden peaks:
 [forecast report](docs/forecast_report.md). Also read the
 [cleaning report](docs/cleaning_report.md) (nine years of hourly PM2.5) and
 [what the data shows](docs/eda_findings.md). A daily job saves weather and CAMS
