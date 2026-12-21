@@ -112,3 +112,31 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] The 2021 repair is less certain than the 2024 one (see the report).
 - [ ] OpenAQ key and ADS account are still open. OpenAQ's past files are public
       without a key; not yet checked for active Dhaka stations.
+
+## 2026-12-22 — Phase 4: Analysis (EDA)
+
+**Done**
+- `docs/eda_findings.md`, `notebooks/03_eda.ipynb` and 8 charts.
+- `src/openwindow/eda.py` (analysis), `heat.py` (NWS heat index, checked against
+  the official chart), settings and Eid dates in `configs/eda.yaml`.
+- 48 tests pass.
+
+**Decision**
+- PM2.5 from 2024-01-01 on was NOT analysed: it is the planned test period.
+
+**Key results** (PM2.5: March 2016 to December 2023)
+- January median 189 µg/m³, July 27. 98 % of days above the WHO guideline.
+- Winter afternoons are half as polluted as winter nights.
+- Eid: about 37 % lower PM2.5 (13 of 14 Eids). Weekend: only about 3 %.
+- Wind speed has the clearest weather link, in every season.
+- About 440 hours of dangerous heat a year, April to October (ERA5, 2016-2025).
+- Without the season, the correlation with "now" is 0.37 after 24 h and 0.15 after 72 h.
+
+**For Phase 5**
+- Weather forecasts are essential beyond 24 h, but past ones for wind and rain start in
+  2024. This is the main decision to make first.
+- Report skill by season.
+
+**Open questions**
+- [ ] OpenAQ key and ADS account are still open.
+- [ ] Check that the first scheduled daily run worked (05:07 on 2026-12-22).

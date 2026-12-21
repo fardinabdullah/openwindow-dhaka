@@ -8,8 +8,9 @@ advice in English and Bangla.
 
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 3 — cleaning done. Read the
-[cleaning report](docs/cleaning_report.md) (nine years of hourly PM2.5). A daily job saves weather and CAMS
+**Status:** Phase 4 — analysis done. Read the
+[cleaning report](docs/cleaning_report.md) (nine years of hourly PM2.5) and
+[what the data shows](docs/eda_findings.md). A daily job saves weather and CAMS
 forecasts to the [`data` branch](https://github.com/fardinabdullah/openwindow-dhaka/tree/data). See [`PLAN.md`](PLAN.md),
 [`PROGRESS.md`](PROGRESS.md) and the design in [`docs/design.md`](docs/design.md).
 

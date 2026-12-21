@@ -57,12 +57,12 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
       before/after charts. This report is my Fiverr portfolio sample.
 
 ## Phase 4 — Analysis (EDA)
-- [ ] Daily, weekly and seasonal PM2.5 patterns (winter dry-season peak,
+- [x] Daily, weekly and seasonal PM2.5 patterns (winter dry-season peak,
       monsoon drop), weekday vs weekend, Eid and holiday effects.
-- [ ] Effects of wind speed and direction, rain, humidity, temperature and
+- [x] Effects of wind speed and direction, rain, humidity, temperature and
       boundary-layer height on PM2.5.
-- [ ] Heat index patterns: how many dangerous-heat hours per month.
-- [ ] `notebooks/03_eda.ipynb` with clear figures and short plain-English findings.
+- [x] Heat index patterns: how many dangerous-heat hours per month.
+- [x] `notebooks/03_eda.ipynb` with clear figures and short plain-English findings.
 
 ## Phase 5 — Forecasting
 - [ ] Targets: PM2.5 (and AQI category) for the next 1, 6, 24, 48 and 72 hours.
