@@ -10,8 +10,8 @@ Checked on 2026-12-18 (Phase 1). Test downloads and plots are in
 | **US Embassy Dhaka monitor** (AirNow, US Dept. of State), BAM-1020 | PM2.5 raw + NowCast, AQI, QC flag | 2016-03 → **2025-03-24** | Hourly, 1 point | Yearly CSV files, no key | US government data (public domain). Credit: "U.S. Department of State / AirNow" | **Feed stopped in March 2025** (budget cut, see below). Stuck sensor at ~985 µg/m³ Aug–Oct 2018; negative values (min −15); 6 duplicate timestamps; missing 17 % (2016), 25 % (2018); 12-hour "hour-ending" time labels |
 | **OpenAQ v3** | PM2.5 from many providers (embassy copy, low-cost sensors, maybe DoE) | Varies by station | Hourly | Free API key; 60 req/min, 2,000/h | Each provider keeps its own licence; OpenAQ terms ask for attribution | **Not tested yet: needs your key.** This is our best chance of a *live* PM2.5 source |
 | **Bangladesh DoE CAMS stations** | PM2.5, PM10, gases | Since ~2012 (reported) | Hourly | No public API found | Unclear | Not publicly accessible as far as we found; may appear in OpenAQ |
-| **Open-Meteo weather archive** (ERA5 reanalysis) | Temperature, humidity, feels-like, rain, wind, pressure, boundary-layer height | 1940 → about 5 days ago | Hourly, ~25 km grid | No key | CC BY 4.0; non-commercial free tier. Credit Open-Meteo + ECMWF ERA5 | None for 2016–2025. BLH has ~5 % gaps. Reanalysis is a model, not a station |
-| **Open-Meteo historical forecast / previous runs** | Same weather variables, *as forecast* | ~2021 → now | Hourly | No key | Same as above | Useful to train with *real forecasts* as features (no leakage). Coverage of `previous_day` variables is patchy; to check in Phase 2 |
+| **Open-Meteo weather archive** (ERA5 reanalysis) | Temperature, humidity, feels-like, rain, wind, pressure, boundary-layer height | 1940 → about 5 days ago | Hourly, ~25 km grid | No key | CC BY 4.0; non-commercial free tier. Credit Open-Meteo + ECMWF ERA5 | None for 2016–2025. Boundary-layer height (BLH) is missing for **half of 2024** (complete in other years), which falls in our proposed test period. Reanalysis is a model, not a station |
+| **Open-Meteo historical forecast / previous runs** | Same weather variables, *as forecast* | ~2021 → now | Hourly | No key | Same as above | Useful to train with *real forecasts* as features (no leakage). Checked in Phase 2 (GFS): 1–3 day-old temperature forecasts exist from 2021, but **humidity, rain, wind and pressure only from early 2024**, and BLH never |
 | **Open-Meteo forecast API** | Weather forecast, 7+ days | Now | Hourly | No key | Same as above | — |
 | **CAMS global via Open-Meteo air-quality API** | PM2.5, PM10, US AQI, dust… | Archive **2022-08-05** → now; forecast 5 days | Hourly (3-hourly model), 0.4° (~45 km) | No key | Credit "CAMS / Copernicus" + Open-Meteo | **Strong low bias**: −55 µg/m³ on average vs embassy, −128 in January (corr 0.70, 23,048 shared hours). Archive is the *latest* forecast for each hour, not fixed lead times |
 | **CAMS via Copernicus ADS** (`cams-global-atmospheric-composition-forecasts`) | PM2.5 and more, every run | 2015 → now | 1-hourly, 0.4° | Free ECMWF account + key | CAMS licence (free, attribution) | **Not tested yet: needs your account.** The only source of true *past* CAMS forecasts at 24/48/72 h lead |
@@ -58,6 +58,15 @@ month and hour, learned on training data only). Otherwise the result will look
 - **Our own archive:** from Phase 2, the daily job saves each day's CAMS
   forecast. This is needed for live evaluation from now on, whatever we decide
   about ADS.
+
+## Past weather forecasts are short (found in Phase 2)
+
+Forecasts with a known lead time (issued 1, 2 or 3 days earlier) cover wind and
+rain only from early 2024, but the embassy PM2.5 record ends in March 2025. So
+only about 14 months have both. In Phase 5 we must choose between training on
+ERA5 weather for the long history (more data, but the weather is "too perfect")
+and training on real forecasts only (honest, but little data). Using ERA5
+future weather in the *test* would be leakage.
 
 ## Recommendation
 

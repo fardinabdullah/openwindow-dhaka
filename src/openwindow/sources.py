@@ -81,16 +81,21 @@ def parse_open_meteo(payload: dict) -> pd.DataFrame:
     return df.set_index("time")
 
 
-def _open_meteo(url: str, variables: list[str], **params: str | int) -> pd.DataFrame:
-    """Call one Open-Meteo endpoint for Dhaka and return the hourly table."""
+def open_meteo_params(variables: list[str], **params: str | int) -> dict[str, str | int]:
+    """Build the query for an Open-Meteo call for Dhaka, always in Dhaka time."""
     city = load_config("city")
-    query = {
+    return {
         "latitude": city["latitude"],
         "longitude": city["longitude"],
         "hourly": ",".join(variables),
         "timezone": city["timezone"],
         **params,
     }
+
+
+def _open_meteo(url: str, variables: list[str], **params: str | int) -> pd.DataFrame:
+    """Call one Open-Meteo endpoint for Dhaka and return the hourly table."""
+    query = open_meteo_params(variables, **params)
     resp = SESSION.get(url, params=query, timeout=TIMEOUT_S)
     resp.raise_for_status()
     return parse_open_meteo(resp.json())
