@@ -8,7 +8,8 @@ advice in English and Bangla.
 
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 0 — design and setup. See [`PLAN.md`](PLAN.md),
+**Status:** Phase 2 — data collection. A daily job saves weather and CAMS
+forecasts to the [`data` branch](https://github.com/fardinabdullah/openwindow-dhaka/tree/data). See [`PLAN.md`](PLAN.md),
 [`PROGRESS.md`](PROGRESS.md) and the design in [`docs/design.md`](docs/design.md).
 
 ## Run it locally
@@ -20,6 +21,13 @@ pip install -r requirements.txt -r requirements-dev.txt
 pip install -e . --no-deps
 pre-commit install
 pytest
+```
+
+## Collect the data
+
+```bash
+python -m openwindow.collect history   # all past years, about 20 MB in data/raw/
+python -m openwindow.collect daily     # today's forecasts
 ```
 
 ## Research question

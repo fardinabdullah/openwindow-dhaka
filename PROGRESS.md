@@ -52,3 +52,33 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Get an **OpenAQ API key** (explore.openaq.org/register) → put it in `.env`
       → check which Dhaka stations are live. Needed for "current PM2.5" in the app.
 - [ ] Decide on a **Copernicus ADS account** for true past CAMS forecasts (paper).
+
+## 2026-12-21 — Phase 2: Data collection and daily collector
+
+**Done**
+- `src/openwindow/collect.py`: `history` (all past years) and `daily` (today's
+  forecasts). Replies are saved unchanged, never overwritten, with a checksum.
+- History downloaded: 32 files, about 20 MB in `data/raw/`. Checksums match; no
+  skipped or repeated hours in the weather and CAMS files.
+- `daily_update.yml`: runs every day at about 05:07 Dhaka time and saves about
+  30 KB to the `data` branch. A manual test run on GitHub worked.
+- Each forecast is saved with its model run time, so lead times are known.
+- 17 tests pass.
+
+**Decisions**
+- Daily files go to a `data` branch: free, no new account (choice left to Claude).
+- One run a day at 05:07 Dhaka, after the CAMS 12 UTC forecast is ready. So we
+  archive the 12 UTC run only, not the 00 UTC run.
+
+**Key results**
+- Past weather forecasts with known lead times: temperature from 2021, but wind,
+  rain, humidity and pressure only from early 2024. Overlap with the embassy
+  PM2.5 is only about 14 months. Phase 5 must plan for this.
+- Boundary-layer height is missing for half of 2024 (proposed test period).
+
+**Not done / open questions**
+- [ ] **No live PM2.5 observations yet.** Needs an OpenAQ key (register at
+      explore.openaq.org/register, put it in `.env` and in GitHub Secrets).
+      Live evaluation is not possible for days without observations.
+- [ ] Copernicus ADS account for true past CAMS forecasts (paper).
+- [ ] Check that the first *scheduled* run worked (Actions tab).

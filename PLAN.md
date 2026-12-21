@@ -35,15 +35,17 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
       saving them every day from now (Phase 2), so we can compare later.
 
 ## Phase 2 — Data collection and daily collector
-- [ ] `src/openwindow/collect.py`: download several years of hourly history
+- [x] `src/openwindow/collect.py`: download several years of hourly history
       and save raw files unchanged in `data/raw/` with the download date.
 - [ ] Daily collector: fetch the latest observations and today's forecasts
       (weather and CAMS) and archive them. This archive becomes our own
       forecast history for the paper.
-- [ ] GitHub Actions `daily_update.yml` runs the collector on a schedule and
+      *(Forecasts: done and running daily. Observations: waiting for an
+      OpenAQ key, see `PROGRESS.md`.)*
+- [x] GitHub Actions `daily_update.yml` runs the collector on a schedule and
       stores the small daily files (e.g. a data branch or a Hugging Face
       dataset). Explain the options and let me choose.
-- [ ] Tests for parsing and time-zone handling.
+- [x] Tests for parsing and time-zone handling.
 
 ## Phase 3 — Cleaning (the showcase part)
 - [ ] Handle missing hours, gaps, duplicates, impossible values (e.g.
