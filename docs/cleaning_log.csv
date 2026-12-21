@@ -1,0 +1,15 @@
+step,action,hours,values_left
+Read raw files,rows read,77716,75578
+US daylight-saving label errors,time corrected,4,75578
+2021 labels one hour late,time corrected,8352,75578
+Label meaning changed on 2024-03-01,time corrected,9321,75578
+Duplicate hours left after clock repair,removed,0,75578
+Empty rows before the first and after the last value,cut,1442,75578
+Hours absent from the files,added as missing,3184,75578
+Marked Invalid by the provider,set to missing,197,75381
+At the monitor's limit (985),set to missing,1,75380
+Negative values,set to missing,24,75356
+Stuck sensor,set to missing,0,75356
+Marked Suspect by the provider,"flagged, kept",7,75356
+One-hour spikes,"flagged, kept",29,75356
+Short gaps,filled in a separate column,524,75356

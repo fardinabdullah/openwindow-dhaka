@@ -8,7 +8,8 @@ advice in English and Bangla.
 
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 2 — data collection. A daily job saves weather and CAMS
+**Status:** Phase 3 — cleaning done. Read the
+[cleaning report](docs/cleaning_report.md) (nine years of hourly PM2.5). A daily job saves weather and CAMS
 forecasts to the [`data` branch](https://github.com/fardinabdullah/openwindow-dhaka/tree/data). See [`PLAN.md`](PLAN.md),
 [`PROGRESS.md`](PROGRESS.md) and the design in [`docs/design.md`](docs/design.md).
 
@@ -23,11 +24,12 @@ pre-commit install
 pytest
 ```
 
-## Collect the data
+## Collect and clean the data
 
 ```bash
 python -m openwindow.collect history   # all past years, about 20 MB in data/raw/
 python -m openwindow.collect daily     # today's forecasts
+python -m openwindow.clean             # build the clean hourly tables
 ```
 
 ## Research question

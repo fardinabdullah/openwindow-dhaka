@@ -48,12 +48,12 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
 - [x] Tests for parsing and time-zone handling.
 
 ## Phase 3 — Cleaning (the showcase part)
-- [ ] Handle missing hours, gaps, duplicates, impossible values (e.g.
+- [x] Handle missing hours, gaps, duplicates, impossible values (e.g.
       negative PM2.5), stuck sensors (same value for many hours), outliers,
       and time-zone mismatches. Every rule is a function with a test.
-- [ ] Log every step with counts (e.g. "removed 312 negative values").
-- [ ] Gap filling only for short gaps, clearly flagged; long gaps stay missing.
-- [ ] `notebooks/02_cleaning.ipynb` and `docs/cleaning_report.md` with
+- [x] Log every step with counts (e.g. "removed 312 negative values").
+- [x] Gap filling only for short gaps, clearly flagged; long gaps stay missing.
+- [x] `notebooks/02_cleaning.ipynb` and `docs/cleaning_report.md` with
       before/after charts. This report is my Fiverr portfolio sample.
 
 ## Phase 4 — Analysis (EDA)

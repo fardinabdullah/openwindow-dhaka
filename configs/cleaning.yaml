@@ -1,0 +1,44 @@
+# Cleaning rules. The reasons are explained in docs/cleaning_report.md.
+# After cleaning, "time" always means the START of the hour, in Asia/Dhaka.
+
+clock:
+  # Hours to add to the label printed in each yearly file to get the hour start.
+  default_offset_h: -1            # labels mean "hour ending": 01:00 covers 00:00-01:00
+  file_offset_h:
+    2021: -2                      # this whole file is labelled one more hour late
+    2025: 0                       # labels mean "hour starting"
+  # Inside the 2024 file the meaning changes: the label 2024-03-01 00:00 appears
+  # twice, and from its second row on the labels mean "hour starting".
+  switch:
+    file: 2024
+    repeated_label: "2024-03-01 00:00"
+    offset_h: 0
+  # On US daylight-saving days the 02:00 row was printed as a second 03:00 row.
+  dst_label_errors:
+    - "2016-03-13 03:00"
+    - "2017-03-12 03:00"
+    - "2018-03-11 03:00"
+    - "2019-03-10 03:00"
+
+pm25:
+  bad_qc: [Invalid]               # removed
+  suspect_qc: [Suspect]           # kept, but flagged
+  upper_limit: 985                # the monitor's maximum reading, not a real value
+  min_value: 0                    # below this is impossible
+  stuck_hours: 6                  # same value for this many hours in a row
+  spike:                          # kept, but flagged
+    neighbours: 3                 # hours to look at on each side
+    ratio: 4                      # times the median of those neighbours
+    jump: 150                     # ug/m3 above both the hour before and after
+  max_gap_fill_h: 3               # only gaps up to this long are filled
+
+# Physically possible ranges for Dhaka. Values outside become missing.
+weather_limits:
+  temperature_2m: [0, 50]
+  relative_humidity_2m: [0, 100]
+  apparent_temperature: [-10, 65]
+  precipitation: [0, 200]
+  wind_speed_10m: [0, 250]
+  wind_direction_10m: [0, 360]
+  surface_pressure: [900, 1050]
+  boundary_layer_height: [0, 6000]

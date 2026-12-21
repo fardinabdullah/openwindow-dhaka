@@ -82,3 +82,33 @@ One short entry per phase: date, what was done, key results, open questions.
       Live evaluation is not possible for days without observations.
 - [ ] Copernicus ADS account for true past CAMS forecasts (paper).
 - [ ] Check that the first *scheduled* run worked (Actions tab).
+
+## 2026-12-21 — Phase 3: Cleaning
+
+**Done**
+- `src/openwindow/clean.py`: one function per rule, settings in
+  `configs/cleaning.yaml`, a log of every step in `docs/cleaning_log.csv`.
+- `docs/cleaning_report.md` (portfolio sample), `notebooks/02_cleaning.ipynb`,
+  4 charts, chart style in `src/openwindow/plots.py`.
+- 32 tests pass. New package: `pyarrow` (to save Parquet files).
+
+**Key results**
+- Clean table: 79,458 hours, 75,356 PM2.5 values. Only 222 values removed (0.3 %).
+- **The clock labels were wrong for about 17,700 hours**: all of 2021 one hour
+  late, and a new meaning from 2024-03-01. The "duplicates" were real hours.
+- CAMS comparison hardly changes: bias −54.9 µg/m³, correlation 0.71.
+
+**Corrections to Phase 1**
+- 2018 was not a sensor "stuck for weeks": it was mostly off, with scattered
+  readings of 985.
+- The boundary-layer-height gap is one block, 1 January to 1 July 2024.
+
+**Rules for Phase 5**
+- `time` is the START of the hour: a value is only known one hour later.
+- Never use `pm25_filled` as a model input or target (it looks ahead).
+- `era5_*` columns are not forecasts: future values would be leakage.
+
+**Open questions**
+- [ ] The 2021 repair is less certain than the 2024 one (see the report).
+- [ ] OpenAQ key and ADS account are still open. OpenAQ's past files are public
+      without a key; not yet checked for active Dhaka stations.

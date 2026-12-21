@@ -13,6 +13,7 @@ authors = [{ name = "Fardin Abdullah" }]
 dependencies = [
     "numpy",
     "pandas",
+    "pyarrow",
     "pyyaml",
     "python-dotenv",
     "requests",
