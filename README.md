@@ -8,7 +8,8 @@ advice in English and Bangla.
 
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 4 — analysis done. Read the
+**Status:** Phase 5 — forecast model validated on 2021–2023, final test not run yet:
+[forecast report](docs/forecast_report.md). Also read the
 [cleaning report](docs/cleaning_report.md) (nine years of hourly PM2.5) and
 [what the data shows](docs/eda_findings.md). A daily job saves weather and CAMS
 forecasts to the [`data` branch](https://github.com/fardinabdullah/openwindow-dhaka/tree/data). See [`PLAN.md`](PLAN.md),
@@ -31,7 +32,15 @@ pytest
 python -m openwindow.collect history   # all past years, about 20 MB in data/raw/
 python -m openwindow.collect daily     # today's forecasts
 python -m openwindow.clean             # build the clean hourly tables
+python -m openwindow.evaluate validate # train and score the forecasts (about 2 minutes)
 ```
+
+## Why we do not forecast the weather ourselves
+
+We forecast only PM2.5. For temperature, rain and wind we show professional forecasts, and
+compute the heat index from them. Weather services use physics models, satellites and
+supercomputers, so a small local model would be worse. PM2.5 is different: the global forecast is
+far too low for Dhaka, so a local model can really help.
 
 ## Research question
 

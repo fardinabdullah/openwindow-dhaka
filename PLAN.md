@@ -65,21 +65,21 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
 - [x] `notebooks/03_eda.ipynb` with clear figures and short plain-English findings.
 
 ## Phase 5 — Forecasting
-- [ ] Targets: PM2.5 (and AQI category) for the next 1, 6, 24, 48 and 72 hours.
-- [ ] Baselines: persistence, seasonal naive (same hour yesterday / last week),
+- [x] Targets: PM2.5 (and AQI category) for the next 1, 6, 24, 48 and 72 hours.
+- [x] Baselines: persistence, seasonal naive (same hour yesterday / last week),
       linear regression, and the CAMS forecast itself.
-- [ ] Main model: gradient boosting (LightGBM or XGBoost). Optional small
+- [x] Main model: gradient boosting (LightGBM or XGBoost). Optional small
       LSTM only if it clearly helps.
-- [ ] Features: past PM2.5 lags and rolling means, time of day, day of week,
+- [x] Features: past PM2.5 lags and rolling means, time of day, day of week,
       season, holidays, and weather FORECASTS (not observed future weather).
-- [ ] Time-based train / validation / test split and rolling-origin
+- [ ] (validation done, final test waiting for OK) Time-based train / validation / test split and rolling-origin
       (walk-forward) validation. Test period used once.
-- [ ] Prediction intervals with quantile regression, so users see uncertainty.
-- [ ] Metrics: MAE, RMSE, skill score vs persistence and vs CAMS,
+- [x] Prediction intervals with quantile regression, so users see uncertainty.
+- [x] Metrics: MAE, RMSE, skill score vs persistence and vs CAMS,
       AQI-category accuracy, performance on high-pollution days.
       Results by horizon and by season. Show where the model fails.
-- [ ] Explain the model with feature importance / SHAP.
-- [ ] Weather (temperature, rain, wind) is NOT forecast by our own model:
+- [x] Explain the model with feature importance / SHAP.
+- [x] Weather (temperature, rain, wind) is NOT forecast by our own model:
       we show professional forecasts, and only compute heat index from them.
       Explain why in the README.
 

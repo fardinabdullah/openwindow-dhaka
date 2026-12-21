@@ -140,3 +140,28 @@ One short entry per phase: date, what was done, key results, open questions.
 **Open questions**
 - [ ] OpenAQ key and ADS account are still open.
 - [ ] Check that the first scheduled daily run worked (05:07 on 2026-12-22).
+
+## 2026-12-22 — Phase 5: Forecasting (validation done, final test NOT run)
+
+**Done**
+- `features.py`, `weather_errors.py`, `models.py`, `evaluate.py`, `configs/model.yaml`.
+- `docs/forecast_report.md`, `docs/results/*.csv`, `notebooks/04_models.ipynb`, 4 charts.
+- 86 tests pass. Many check that no input uses the future.
+
+**Decisions**
+- Walk-forward validation on 2021, 2022, 2023. Final test: 2024-01-01 to 2025-03-24.
+- Before 2024 we use simulated weather forecasts (past weather plus real forecast errors).
+- LightGBM with its first settings: five settings differed by only 0.1 µg/m³.
+- No LSTM: more complex, and no sign that it is needed.
+
+**Key results** (validation, 24 h ahead, Aug 2022 to Dec 2023, mean absolute error in µg/m³)
+- LightGBM 30.0, linear regression 31.8, same as now 36.5, corrected CAMS 37.8, CAMS 56.9.
+- Weak point: hours above 225 µg/m³ are predicted about 100 too low.
+- The 80 % range held 80 to 81 % in 2023.
+
+**Goal (from Fardin):** a research paper with the results, and an app that real people can use.
+
+**Open questions**
+- [ ] OK to run the final test? It works only once.
+- [ ] ADS account: true past CAMS forecasts would make the paper stronger.
+- [ ] OpenAQ key: needed for live PM2.5 in the app.

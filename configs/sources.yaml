@@ -47,6 +47,13 @@ history:
       - wind_speed_10m
       - wind_direction_10m
       - surface_pressure
+  previous_runs_day4:             # needed for the 72-hour forecast (added in Phase 5)
+    first_date: "2024-01-01"
+    lag_days: 1
+    model: gfs_seamless
+    lead_days: [4]
+    variables: [temperature_2m, relative_humidity_2m, precipitation, wind_speed_10m,
+                wind_direction_10m, surface_pressure]
 
 # What the "daily" job archives.
 daily:

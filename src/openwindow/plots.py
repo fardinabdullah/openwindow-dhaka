@@ -303,3 +303,89 @@ def heat_months(hours: pd.Series) -> Figure:
     ax.grid(False)
     fig.tight_layout()
     return fig
+
+
+def _value_map(ax: Axes, table: pd.DataFrame, cmap, low: float, high: float, fmt: str) -> None:
+    """Coloured table with the value in every cell."""
+    ax.imshow(table, cmap=cmap, vmin=low, vmax=high, aspect="auto")
+    for (row, col), value in np.ndenumerate(table.to_numpy()):
+        dark = (value - low) / (high - low) > 0.6 and cmap is BLUES
+        ax.text(
+            col, row, fmt.format(value), ha="center", va="center", color="white" if dark else INK
+        )
+    ax.set_xticks(range(table.shape[1]), [f"{h} h" for h in table.columns])
+    ax.set_yticks(range(table.shape[0]), table.index)
+    ax.set_xticks(np.arange(table.shape[1] + 1) - 0.5, minor=True)
+    ax.set_yticks(np.arange(table.shape[0] + 1) - 0.5, minor=True)
+    ax.grid(which="minor", color="white", lw=2)
+    ax.tick_params(which="both", colors=MUTED, length=0)
+    ax.spines[:].set_visible(False)
+
+
+def error_map(mae: pd.DataFrame, title: str) -> Figure:
+    """Mean absolute error of every method (rows) and horizon (columns)."""
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    _value_map(ax, mae, BLUES, 0, float(mae.max().max()), "{:.0f}")
+    ax.set_title(title, loc="left", fontsize=11, color=INK)
+    fig.tight_layout()
+    return fig
+
+
+def skill_maps(tables: dict[str, pd.DataFrame]) -> Figure:
+    """Error removed compared with each reference, by season and horizon."""
+    fig, axes = plt.subplots(1, len(tables), figsize=(11, 3.4), sharey=True)
+    better_is_blue = DIVERGING.reversed()
+    for ax, (reference, table) in zip(axes, tables.items(), strict=True):
+        _value_map(ax, table, better_is_blue, -80, 80, "{:+.0f} %")
+        ax.set_title(f"Compared with: {reference}", loc="left", fontsize=11, color=INK)
+    fig.suptitle("How much smaller is the model's error?", x=0.01, ha="left", color=INK)
+    fig.tight_layout()
+    return fig
+
+
+def forecast_example(rows: pd.DataFrame, title: str) -> Figure:
+    """Measured PM2.5 with the forecast and its 80 % range, by target hour."""
+    rows = rows.set_index("target").asfreq("h")
+    fig, ax = plt.subplots(figsize=(11, 4))
+    ax.fill_between(rows.index, rows["low"], rows["high"], color=BLUE, alpha=0.18, lw=0)
+    ax.plot(rows.index, rows["LightGBM"], color=BLUE, lw=2)
+    ax.plot(rows.index, rows["truth"], color=INK, lw=1.3)
+    _style(ax, title)
+    ax.set_ylim(0, None)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b", tz=rows.index.tz))
+    handles = [
+        plt.Line2D([], [], color=INK, lw=1.3, label="Measured"),
+        plt.Line2D([], [], color=BLUE, lw=2, label="Forecast"),
+        plt.Rectangle((0, 0), 1, 1, color=BLUE, alpha=0.18, lw=0, label="80 % range"),
+    ]
+    ax.legend(handles=handles, frameon=False, ncols=3, loc="upper right", labelcolor=INK)
+    ax.margins(x=0.01)
+    fig.tight_layout()
+    return fig
+
+
+def input_shares(share: pd.DataFrame) -> Figure:
+    """Share of the forecast that comes from each kind of input, by horizon."""
+    colors = {"Past PM2.5": BLUE, "Calendar": ORANGE, "Weather forecast": AQUA}
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    left = np.zeros(len(share))
+    for group, color in colors.items():
+        bars = ax.barh(
+            [f"{h} h" for h in share.index],
+            share[group],
+            left=left,
+            color=color,
+            edgecolor="white",
+            lw=2,
+            label=group,
+        )
+        ax.bar_label(bars, fmt="%.0f %%", label_type="center", color=INK, fontsize=9)
+        left += share[group].to_numpy()
+    _style(ax, "What the forecast is based on", "")
+    ax.invert_yaxis()
+    ax.grid(visible=False)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.legend(frameon=False, ncols=3, loc="upper center", bbox_to_anchor=(0.5, 0), labelcolor=INK)
+    fig.tight_layout()
+    return fig

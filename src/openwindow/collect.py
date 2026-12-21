@@ -99,13 +99,14 @@ def history_jobs(today: date) -> list[Job]:
         Job("embassy", f"embassy_pm25_{year}.csv", emb["url"].format(year=year))
         for year in range(emb["first_year"], emb["last_year"] + 1)
     ]
-    prev = hist["previous_runs"]
-    prev_vars = [f"{v}_previous_day{n}" for v in prev["variables"] for n in prev["lead_days"]]
     series = [
         ("weather_archive", om["archive_url"], om["weather_hourly"], {}),
         ("cams_archive", om["air_quality_url"], om["air_quality_hourly"], {}),
-        ("previous_runs", om["previous_runs_url"], prev_vars, {"models": prev["model"]}),
     ]
+    for name in ("previous_runs", "previous_runs_day4"):
+        prev = hist[name]
+        variables = [f"{v}_previous_day{n}" for v in prev["variables"] for n in prev["lead_days"]]
+        series.append((name, om["previous_runs_url"], variables, {"models": prev["model"]}))
     for name, url, variables, extra in series:
         first = date.fromisoformat(hist[name]["first_date"])
         last = today - timedelta(days=hist[name]["lag_days"])
