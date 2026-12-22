@@ -101,7 +101,7 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
       - About: how it works, data sources, accuracy, disclaimer.
 - [x] English / Bangla toggle. Mobile-friendly. Fast to load.
 - [x] The app reads the latest forecast produced by the daily job.
-- [ ] Deploy free (Streamlit Community Cloud); teach me each step. Tag `v0.1`.
+- [x] Deploy free (Streamlit Community Cloud); teach me each step. Tag `v0.1`.
 
 ## Phase 8 — Automation and live evaluation
 - [ ] The daily job: collect → clean → forecast → save → the app updates.

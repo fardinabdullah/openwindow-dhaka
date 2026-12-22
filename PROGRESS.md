@@ -214,7 +214,7 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Phase 7 needs a forecast for EVERY hour up to 72. The tested model has only 1, 6, 24, 48 and 72 h.
 - [ ] OpenAQ key: needed for the live values in the app.
 
-## 2026-12-22 — Phase 7: Dashboard (deployment still open)
+## 2026-12-22 — Phase 7: Dashboard
 
 **Done**
 - Streamlit app in English and Bangla: Home, Forecast, History, About. Checked at phone and desktop size.
@@ -230,7 +230,7 @@ One short entry per phase: date, what was done, key results, open questions.
 - Real CAMS forecasts 1 to 3 days ahead may be a little worse than this check, because the CAMS archive keeps only the newest forecast.
 
 **Open questions**
-- [ ] Deploy on Streamlit Community Cloud (Fardin's account), then tag `v0.1`.
+- [x] Online at https://openwindow-dhaka.streamlit.app (Fardin's account, Python 3.12). All pages checked in both languages. Tagged `v0.1`.
 - [x] The two history tables (54 KB, processed data) may go on the `data` branch: Fardin said yes.
 - [ ] OpenAQ key: live PM2.5, so the tested model can be used.
 - [ ] The first scheduled daily run (05:07 on 22 Dec) had not started at 08:30.

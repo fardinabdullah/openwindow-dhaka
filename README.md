@@ -6,9 +6,11 @@ Current conditions and 1–3 day forecasts of air quality (PM2.5 / AQI),
 weather and heat stress for Dhaka, Bangladesh, turned into simple health
 advice in English and Bangla.
 
+**Open the app: https://openwindow-dhaka.streamlit.app** ([বাংলা](https://openwindow-dhaka.streamlit.app/?lang=bn))
+
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 7: the dashboard works, in English and Bangla. There is no live
+**Status:** Phase 7 done: the dashboard is online, in English and Bangla. There is no live
 PM2.5 monitor yet, so the app shows an *estimate* (average error 32 µg/m³ in 2023), and says so.
 The [health advice has its sources and limits](docs/advice_sources.md). On 15 months of unseen data, our model beat CAMS and all simple
 baselines on average at 1 to 72 hours, but it misses sudden peaks:
