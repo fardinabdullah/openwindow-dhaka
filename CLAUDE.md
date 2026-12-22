@@ -62,6 +62,8 @@ above all LEARN how it works.
 - Everything runs on my laptop CPU. No GPU or Colab is needed: the data is small
   and the models (gradient boosting) are fast on CPU.
 - Raw and processed data live in `data/` (git-ignored), never in Git.
+  Exception: the `data` branch holds the small files the app needs (daily
+  forecasts, the model, and two history tables).
 - Daily automation runs on GitHub Actions (free). API keys go in GitHub
   Secrets and a local `.env` file, never in code.
 

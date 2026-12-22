@@ -231,6 +231,6 @@ One short entry per phase: date, what was done, key results, open questions.
 
 **Open questions**
 - [ ] Deploy on Streamlit Community Cloud (Fardin's account), then tag `v0.1`.
-- [ ] May the two history tables (54 KB, processed data) go on the `data` branch? Until then the History page works only on the laptop.
+- [x] The two history tables (54 KB, processed data) may go on the `data` branch: Fardin said yes.
 - [ ] OpenAQ key: live PM2.5, so the tested model can be used.
 - [ ] The first scheduled daily run (05:07 on 22 Dec) had not started at 08:30.
