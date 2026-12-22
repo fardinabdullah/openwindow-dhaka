@@ -13,7 +13,11 @@ This branch holds what the app needs. It is written by the "Daily update" job in
 - `latest/forecast.json`: the hourly forecast the app shows, made from the newest daily files
 - `model/`: the trained model that makes it (`python -m openwindow.predict train`)
 
-These are model forecasts, not measurements.
+- `history/`: two tables made from the cleaned US Embassy Dhaka PM2.5 record, 2016 to 2025
+  (daily means, and the median for each month and hour). Made by `python -m openwindow.predict history`
+
+The forecasts are model results, not measurements. Only `history/` comes from measurements.
+Credit for them: U.S. Department of State / AirNow.
 
 Credits: Open-Meteo.com (CC BY 4.0), Copernicus Atmosphere Monitoring Service
 (CAMS), ECMWF, NOAA. Student project. Not an official warning service.
