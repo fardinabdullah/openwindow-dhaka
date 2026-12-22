@@ -252,7 +252,8 @@ One short entry per phase: date, what was done, key results, open questions.
 - First reading, 22 Dec 09:00: median 269 µg/m³. Our estimate for that hour: 215 (range 140 to 309). One hour proves nothing yet.
 
 **Open questions**
-- [ ] Do the scheduled runs start by themselves? None had started by 10:00 on 22 Dec.
+- [x] Do the scheduled runs start by themselves? Yes. The first one came at 09:47 instead of 05:07: GitHub starts free jobs late.
+- [ ] Does the hourly job start by itself, and how many hours does it miss?
 - [ ] Look at the live check after 7 days.
 - [ ] Ask the university department for permission and past data (important for the paper).
 - [ ] The low-cost sensors were never compared with the embassy monitor, which stopped in March 2025.
