@@ -109,7 +109,7 @@ window:
   unknown: {en: "We cannot say now, because there is no recent air data.", bn: "এখন বলা যাচ্ছে না, কারণ বাতাসের সাম্প্রতিক তথ্য নেই।"}
 
 notes:
-  indoor: {en: "Keep indoor air clean too: do not smoke or burn incense inside, and let cooking smoke out.", bn: "ঘরের বাতাসও পরিষ্কার রাখুন: ঘরে ধূমপান করবেন না, আগরবাতি বা কয়েল জ্বালাবেন না, রান্নার ধোঁয়া বের হতে দিন।"}
+  indoor: {en: "Keep indoor air clean too: do not smoke or burn incense inside, and let cooking smoke out.", bn: "ঘরের বাতাসও পরিষ্কার রাখুন: ঘরে ধূমপান করবেন না, আগরবাতি জ্বালাবেন না, রান্নার ধোঁয়া বের হতে দিন।"}
   closed_and_hot: {en: Do not stay in a hot closed room. Go to a cooler place. Heat can be more dangerous than the air., bn: "বন্ধ গরম ঘরে থাকবেন না, ঠান্ডা জায়গায় যান। দূষিত বাতাসের চেয়ে গরম বেশি বিপজ্জনক হতে পারে।"}
   could_be_worse: {en: "The air could get worse than expected: up to \"{name}\".", bn: "বাতাস ধারণার চেয়ে খারাপ হতে পারে: \"{name}\" পর্যন্ত।"}
   heat_stroke: {en: "Confusion, fainting or very hot skin in the heat can be heat stroke. Call 999, move the person to a cool place and cool the body with wet cloths. Do not give drinks.", bn: "গরমে বিভ্রান্তি, জ্ঞান হারানো বা শরীর খুব গরম হওয়া হিট স্ট্রোকের লক্ষণ হতে পারে। ৯৯৯ নম্বরে ফোন করুন, রোগীকে ঠান্ডা জায়গায় নিন এবং ভেজা কাপড় দিয়ে শরীর ঠান্ডা করুন। কিছু পান করাবেন না।"}

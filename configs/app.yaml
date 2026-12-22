@@ -81,14 +81,14 @@ text:
   accuracy_app: {en: "The estimate in this app was wrong by {mae} µg/m³ on average in {year}, a year it had not seen. In winter it was {winter}. Simply using the usual level for the month and hour was wrong by {usual}. On average it was {bias} too low.", bn: "এই অ্যাপের অনুমানে {year} সালে গড় ভুল ছিল {mae} µg/m³, যে বছরের তথ্য মডেল আগে দেখেনি। শীতে গড় ভুল ছিল {winter}। শুধু মাস ও ঘণ্টার সাধারণ মান ধরলে ভুল হতো {usual}। গড়ে অনুমান {bias} কম ছিল।"}
   accuracy_model: {en: "With live measurements, our research model is better. This is its final test on January 2024 to March 2025 (average error in µg/m³, lower is better). The app does not use it yet, because it was not checked with the low-cost sensors.", bn: "সরাসরি পরিমাপ থাকলে আমাদের গবেষণার মডেল আরও ভালো কাজ করে। নিচে জানুয়ারি ২০২৪ থেকে মার্চ ২০২৫ পর্যন্ত চূড়ান্ত পরীক্ষার ফল (গড় ভুল, µg/m³, কম মানে ভালো)। কম খরচের সেন্সরের সঙ্গে যাচাই করা হয়নি বলে অ্যাপে এটি এখনো ব্যবহার করা হচ্ছে না।"}
   method: {en: Method, bn: পদ্ধতি}
-  ahead_1: {en: 1 hour ahead, bn: ১ ঘণ্টা আগে}
-  ahead_24: {en: 24 hours ahead, bn: ২৪ ঘণ্টা আগে}
-  ahead_72: {en: 72 hours ahead, bn: ৭২ ঘণ্টা আগে}
+  ahead_1: {en: 1 hour ahead, bn: ১ ঘণ্টা পরের}
+  ahead_24: {en: 24 hours ahead, bn: ২৪ ঘণ্টা পরের}
+  ahead_72: {en: 72 hours ahead, bn: ৭২ ঘণ্টা পরের}
   live_title: {en: Live check, bn: চলমান যাচাই}
-  live_note: {en: "Every hour we read the low-cost sensors of Jahangirnagar University in Dhaka and take the middle value. Every day we compare our earlier forecasts with it. These sensors are less exact than the embassy monitor, so small differences mean little.", bn: "প্রতি ঘণ্টায় আমরা ঢাকায় জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের কম খরচের সেন্সরগুলোর মান পড়ি এবং মাঝের মানটি নিই। প্রতিদিন আগের পূর্বাভাসগুলো তার সঙ্গে মিলিয়ে দেখি। এই সেন্সরগুলো দূতাবাসের মনিটরের মতো নিখুঁত নয়, তাই ছোট পার্থক্যের তেমন অর্থ নেই।"}
+  live_note: {en: "Up to once an hour we read the low-cost sensors of Jahangirnagar University in Dhaka and take the middle value. Every day we compare our earlier forecasts with it. These sensors are less exact than the embassy monitor, so small differences mean little.", bn: "আমরা ঘণ্টায় সর্বোচ্চ একবার ঢাকায় জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের কম খরচের সেন্সরগুলোর মান পড়ি এবং মাঝের মানটি নিই। প্রতিদিন আগের পূর্বাভাসগুলো তার সঙ্গে মিলিয়ে দেখি। এই সেন্সরগুলো দূতাবাসের মনিটরের মতো নিখুঁত নয়, তাই ছোট পার্থক্যের তেমন অর্থ নেই।"}
   live_wait: {en: "We have checked {days} days so far. Results appear here after {min_days} days.", bn: "এ পর্যন্ত {days} দিন যাচাই হয়েছে। {min_days} দিন হলে এখানে ফল দেখানো হবে।"}
   live_since: {en: "Average error in µg/m³ from {since} to {until}. Lower is better.", bn: "{since} থেকে {until} পর্যন্ত গড় ভুল, µg/m³। কম মানে ভালো।"}
-  days_ahead: {en: Days ahead, bn: কত দিন আগে}
+  days_ahead: {en: Days ahead, bn: কত দিন পরের}
   our_estimate: {en: Our estimate, bn: আমাদের অনুমান}
   cams_original: {en: "CAMS, original", bn: "CAMS, মূল"}
   usual_level: {en: Usual level, bn: সাধারণ মান}

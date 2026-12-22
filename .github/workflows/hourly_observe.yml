@@ -2,7 +2,9 @@ name: Hourly measurements
 
 on:
   schedule:
-    - cron: "17 * * * *" # GitHub may start it late or skip an hour; that is fine
+    # Three chances every hour, because GitHub often starts jobs late or skips them.
+    # Only one reading per hour is kept.
+    - cron: "11,31,51 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,16 +25,26 @@ jobs:
         with:
           ref: data
           path: data-branch
+      - name: Is this hour already saved?
+        id: check
+        run: |
+          now=$(TZ=Asia/Dhaka date '+%FT%H:00')
+          file="data-branch/observed/${now:0:4}/${now:0:10}.csv"
+          if grep -qs "^$now" "$file"; then echo "saved=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.saved != 'yes'
         with:
           python-version: "3.12"
           cache: pip
       - name: Install
+        if: steps.check.outputs.saved != 'yes'
         run: |
           pip install -r requirements.txt
           pip install -e . --no-deps
       - name: Read the sensors in Dhaka
+        if: steps.check.outputs.saved != 'yes'
         run: python -m openwindow.track observe --out data-branch
       - name: Save to the data branch
+        if: steps.check.outputs.saved != 'yes'
         run: |
           bash .github/save_data.sh "data: measurements $(TZ=Asia/Dhaka date '+%F %H:%M')"

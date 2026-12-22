@@ -64,7 +64,7 @@ found and repaired this, and removed only 0.3 % of the values. Every step is log
 ## How it works
 
 1. **Every day**, GitHub Actions collects the weather and CAMS forecasts and makes our forecast.
-2. **Every hour**, it saves the middle value of about 15 open sensors in Dhaka.
+2. **Up to once an hour**, it saves the middle value of about 15 open sensors in Dhaka.
 3. Old forecasts are compared with these measurements. The result is on the app's About page.
 4. Results go to the [`data` branch](https://github.com/fardinabdullah/openwindow-dhaka/tree/data), and
    the app reads them there.

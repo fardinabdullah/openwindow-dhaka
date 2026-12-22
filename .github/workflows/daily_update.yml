@@ -44,6 +44,11 @@ jobs:
         # and the app warns people when that one is old.
         if: ${{ !cancelled() }}
         run: python -m openwindow.predict publish --out data-branch
+      - name: Read the sensors in Dhaka
+        # An extra reading, in case the hourly job was skipped. It may fail.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m openwindow.track observe --out data-branch
       - name: Compare older forecasts with measurements
         if: ${{ !cancelled() }}
         run: python -m openwindow.track score --out data-branch

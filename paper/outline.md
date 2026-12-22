@@ -32,24 +32,28 @@ Dhaka, 1 to 72 hours ahead*
 
 ## 2. Related work
 
-Checked: the papers exist and the DOIs are right. For most we have read **only the abstract**.
-Read them in full before writing this section.
+Read on 2026-12-22 with an AI assistant: [1], [3], [6] and [8] from the full text; [2], [4], [5] and [7]
+**only from the abstract** ([2] and [7]: the journal site blocked us). Read them yourself before citing them.
 
-| Work | What it does | Difference from ours |
-|---|---|---|
-| Shahriar et al. 2021 [1] | ARIMA hybrids, decision tree, CatBoost; Dhaka and two other cities, 2013 to 2019 | 80/20 split; the abstract names no simple baseline or CAMS |
-| Afrin et al. 2021 [2] | Particle model for Dhaka from meteorology | Check the target and horizon in the full text |
-| Nobin 2026 [3] | Graph neural network, 12 cities, daily, up to 3 days | Daily and many cities; ours is hourly at one monitor |
-| Olia et al. 2026 [4] | SARIMA, XGBoost, random forest, LSTM; Dhaka and Rajshahi | Check split and baselines |
-| Sarwar et al. 2023 [5] | The same embassy record, with the CMAQ model | Explains the pollution; not a machine-learning forecast |
-| Wu et al. 2020 [6] | Corrects CAMS PM2.5 with a random forest; China and USA | Same idea, other region |
-| Tan et al. 2023 [7] | Tests CAMS PM2.5 forecasts in Malaysia | Test of CAMS, other region |
-| Garcia Crespi et al. 2026 [8] (preprint) | Shows that a fixed split without persistence can mislead | Supports our test design |
+| Work | What it does | How it was tested | Difference from ours |
+|---|---|---|---|
+| Shahriar et al. 2021 [1] | Daily PM2.5 in Dhaka, Narayanganj, Gazipur, 2013 to 2019; CatBoost, ARIMA hybrids | 80/20 split, not stated if in time order. No persistence, climatology or CAMS. CatBoost uses weather and gases **of the same day** | An estimate for the same day, not a forecast in real use |
+| Afrin et al. 2021 [2] | Daily particle model for Dhaka from weather and the day before | Fitted on 2002 to 2004, checked on 2013 to 2017 | Abstract only |
+| Nobin 2026 [3] | Graph neural network, 12 cities, daily means, 1 to 3 days ahead | In time order; against persistence, climatology, random forest, XGBoost and others | **Closest published work.** Daily, not hourly; no CAMS, no weather forecast as input |
+| Olia et al. 2026 [4] | SARIMA, XGBoost, random forest, LSTM; Dhaka and Rajshahi | Check in the full text | Abstract only |
+| Sarwar et al. 2023 [5] | The same embassy record, with the CMAQ model | Not a machine-learning forecast | Explains the pollution. Abstract only |
+| Wu et al. 2020 [6] | Corrects CAMS PM2.5 with a random forest, 3 to 120 h ahead; China and USA | **Random** 80/20 split; only raw CAMS as baseline | We split by time and add simple baselines |
+| Tan et al. 2023 [7] | Tests CAMS PM2.5 forecasts in Malaysia, 2018 to 2020 | R² 0.36 against hourly monitors | Test of CAMS, other region. Abstract only |
+| Garcia Crespi et al. 2026 [8] (preprint) | Daily **PM10** in one Spanish city, 1 to 7 days ahead | XGBoost beats persistence with one fixed split, but at 1 day loses to it with a rolling test | Supports several test years and a persistence baseline |
+
+**The gap these papers leave:** daily values, or no simple baselines, or random splits, or weather that is not
+known in advance. None of the four we read in full tests CAMS in Bangladesh.
 
 **Honest note on novelty.** We found student projects on GitHub that are close to ours, for example
 [dhaka-pm25-forecaster](https://github.com/4-22/dhaka-pm25-forecaster): LightGBM, 24 and 48 h, another
 Dhaka monitor, a similar error (32.7 at 24 h). So "LightGBM for Dhaka" is **not** new. We found no
-published test of CAMS against a Dhaka monitor, but our search was short. Never write "the first study"
+published test of CAMS against a Dhaka monitor in two searches (the second on 2026-12-22), but both were short
+web searches. Several more student projects forecast PM2.5 in Dhaka, some up to 72 h. Never write "the first study"
 without a proper search in Scopus or Google Scholar.
 
 ## 3. Data (Table 1)
@@ -133,7 +137,7 @@ Yes for average error at all five horizons; not shown for the post-monsoon seaso
 - [ ] **Real past CAMS forecasts** at 24, 48 and 72 h (free Copernicus ADS account). This removes
       limitation 2, the first thing a reviewer will ask. The model stays frozen; only the CAMS rows are
       scored again, and the paper says so.
-- [ ] Read references 1 to 8 in full and do a proper literature search.
+- [ ] Read references 1 to 8 yourself, in full, and do a proper literature search.
 - [ ] Show this outline to a supervisor. Agree on the authors and the venue.
 - [ ] Do not use the university sensor data in the paper without permission.
 - [ ] Write the text yourself. State the AI help openly: this project was built with an AI assistant

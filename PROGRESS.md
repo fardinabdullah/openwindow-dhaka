@@ -300,3 +300,15 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Permission from Jahangirnagar University for the sensor data.
 - [ ] Bangla texts checked by a native speaker, health advice by a professional.
 - [ ] Look at the live check after 7 days, and at how many hours the hourly job misses.
+
+## 2026-12-22 — After the release: small repairs
+
+**Done**
+- **Problem found:** GitHub did not start the hourly job once in its first 7 hours. Now it has three chances every hour (one reading per hour is kept), and the daily job takes a reading too. The app now says "up to once an hour".
+- **Bangla mistakes fixed:** "24 hours ahead" was written as "24 hours ago" on the About page. The indoor tip said "no mosquito coils", which the English text does not say.
+- `docs/bangla_check.md`: 86 Bangla texts next to the English, to share with people who can check them.
+- `paper/outline.md`: related work is now based on the full text of four papers. The other four are still abstracts only.
+
+**Open questions**
+- [ ] Does the hourly job start by itself now?
+- [ ] Still waiting: Copernicus key, Jahangirnagar University, Bangla check, supervisor.
