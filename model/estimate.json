@@ -1,0 +1,36 @@
+{
+ "trained_until": "2025-03-24",
+ "check_year": 2023,
+ "check_mae": 32.2,
+ "check_mae_by_season": {
+  "Monsoon": 16.2,
+  "Post-monsoon": 30.7,
+  "Pre-monsoon": 39.0,
+  "Winter": 48.1
+ },
+ "check_bias": -16.0,
+ "usual_level_mae": 39.5,
+ "range_factors": {
+  "Monsoon": 1.033969203345214,
+  "Post-monsoon": 1.1324798049875844,
+  "Pre-monsoon": 1.118764790147274,
+  "Winter": 1.0726230974654056
+ },
+ "inputs": [
+  "hour",
+  "year_sin",
+  "year_cos",
+  "day_of_week",
+  "eid",
+  "temperature",
+  "humidity",
+  "pressure",
+  "wind_speed",
+  "wind_from_north",
+  "wind_from_east",
+  "wind_speed_24h",
+  "rain_24h",
+  "cams",
+  "cams_24h"
+ ]
+}

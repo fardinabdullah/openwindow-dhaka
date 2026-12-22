@@ -1,7 +1,7 @@
 # OpenWindow Dhaka: daily data archive
 
-This branch holds only data. It is written by the "Daily update" job in the
-`main` branch. Files are saved exactly as received and never edited.
+This branch holds what the app needs. It is written by the "Daily update" job in the
+`main` branch. Files in `daily/` are saved exactly as received and never edited.
 
 `daily/<year>/<date>/<HHMMSS>/` (Dhaka time) contains:
 
@@ -9,6 +9,9 @@ This branch holds only data. It is written by the "Daily update" job in the
 - `cams_forecast.json`: CAMS global PM2.5, PM10 and US AQI forecast
 - `meta_before_*.json`, `meta_after_*.json`: when each model run started
 - `manifest.jsonl`: source URL, download time, size and SHA-256 of each file
+
+- `latest/forecast.json`: the hourly forecast the app shows, made from the newest daily files
+- `model/`: the trained model that makes it (`python -m openwindow.predict train`)
 
 These are model forecasts, not measurements.
 
