@@ -8,9 +8,11 @@ import streamlit as st
 # Streamlit Cloud does not install our package, so we add its folder here.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from common import LANGUAGES, pick, t  # noqa: E402
+from common import LANGUAGES, pick, refresh_settings, t  # noqa: E402
 
 from openwindow.advice import settings  # noqa: E402
+
+refresh_settings()
 
 # Language: from the link (?lang=bn), else from the browser. The link follows the choice.
 if "lang" not in st.session_state:

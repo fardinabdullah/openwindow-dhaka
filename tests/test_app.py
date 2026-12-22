@@ -1,5 +1,6 @@
 """Open every page of the dashboard in both languages with a small fake forecast."""
 
+import importlib
 import json
 from pathlib import Path
 
@@ -162,3 +163,15 @@ def test_old_forecast_gives_a_warning(app: AppTest, tmp_path: Path, now) -> None
     app.run()
     assert "old" in app.warning[0].value
     assert app.metric
+
+
+def test_new_texts_appear_without_a_restart(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(ROOT / "app"))
+    common = importlib.import_module("common")
+    title = common.CFG["text"]["home"]
+    monkeypatch.setitem(common.CFG, "text", {"home": "old text"})
+    common.settings()["disclaimer"] = "old text"
+    monkeypatch.setitem(common.SETTINGS_READ, "time", 0.0)
+    common.refresh_settings()
+    assert common.CFG["text"]["home"] == title
+    assert common.settings()["disclaimer"] != "old text"

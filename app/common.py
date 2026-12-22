@@ -13,13 +13,23 @@ import pandas as pd
 import requests
 import streamlit as st
 
-from openwindow.advice import in_bangla_digits
-from openwindow.config import load_config
+from openwindow.advice import in_bangla_digits, settings
+from openwindow.config import CONFIG_DIR, load_config
 from openwindow.track import city_reading
 
 CFG = load_config("app")
+SETTINGS_READ = {"time": 0.0}  # when the settings files we use now were saved
 DHAKA = ZoneInfo("Asia/Dhaka")
 LANGUAGES = {"bn": "বাংলা", "en": "English"}
+
+
+def refresh_settings() -> None:
+    """Read the texts again after an update. Streamlit notices new code, but not new YAML files."""
+    newest = max(path.stat().st_mtime for path in CONFIG_DIR.glob("*.yaml"))
+    if newest != SETTINGS_READ["time"]:
+        CFG.update(load_config("app"))
+        settings.cache_clear()
+        SETTINGS_READ["time"] = newest
 
 
 def lang() -> str:

@@ -306,6 +306,7 @@ One short entry per phase: date, what was done, key results, open questions.
 **Done**
 - **Problem found:** GitHub did not start the hourly job once in its first 7 hours. Now it has three chances every hour (one reading per hour is kept), and the daily job takes a reading too. The app now says "up to once an hour".
 - **Bangla mistakes fixed:** "24 hours ahead" was written as "24 hours ago" on the About page. The indoor tip said "no mosquito coils", which the English text does not say.
+- **App problem fixed:** corrected texts did not reach the live app until a restart. Now it reads the settings files again when they change.
 - `docs/bangla_check.md`: 86 Bangla texts next to the English, to share with people who can check them.
 - `paper/outline.md`: related work is now based on the full text of four papers. The other four are still abstracts only.
 
