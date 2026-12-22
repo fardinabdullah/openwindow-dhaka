@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OpenWindow Dhaka: air quality, weather and heat forecasts with health advice"
+type: software
+authors:
+  - family-names: Abdullah
+    given-names: Fardin
+version: 1.0.0
+date-released: "2026-12-22"
+license: MIT
+url: "https://openwindow-dhaka.streamlit.app"
+repository-code: "https://github.com/fardinabdullah/openwindow-dhaka"
+keywords:
+  - air quality
+  - PM2.5
+  - forecasting
+  - Dhaka
+  - LightGBM

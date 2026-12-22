@@ -46,15 +46,6 @@ def test_no_reading_gives_no_category(bad: float | None) -> None:
     assert advice.window_answer(Conditions(bad)) == "unknown"
 
 
-def test_nowcast() -> None:
-    assert advice.nowcast(pd.Series([50.0] * 12)) == pytest.approx(50)
-    # Quick change: the weight is 0.5, so the newest hour counts half.
-    jump = pd.Series([10.0] * 11 + [100.0])
-    assert advice.nowcast(jump) == pytest.approx(10 + 90 / (2 - 0.5**11))
-    assert advice.nowcast(pd.Series([50.0] * 10 + [np.nan, np.nan])) is None
-    assert advice.nowcast(pd.Series([50.0] * 11 + [np.nan])) == pytest.approx(50)
-
-
 def all_texts(node: object) -> list[dict[str, str]]:
     if isinstance(node, dict):
         if set(node) == {"en", "bn"}:

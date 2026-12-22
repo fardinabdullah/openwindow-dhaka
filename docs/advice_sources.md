@@ -12,7 +12,6 @@ professional has reviewed them, and the Bangla needs a check by native speakers.
 | Part | Source |
 |---|---|
 | AQI categories, breakpoints, AQI formula, cutting to one decimal | EPA, [AQI Technical Assistance Document](https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf) (May 2026) |
-| Current AQI from hourly readings (NowCast) | Same document |
 | Air advice for everyone, children, older people, people with asthma or heart disease | EPA, [Air Quality Guide for Particle Pollution](https://www.airnow.gov/sites/default/files/2023-03/air-quality-guide-for-particle-pollution_0.pdf) (2023), and Table 5 of the document above |
 | Outdoor workers are a sensitive group; stay away from busy roads | The same EPA guide |
 | Move heavy outdoor work to a better time | WHO, [Personal interventions and risk communication](https://www.who.int/news-room/questions-and-answers/item/air-pollution-personal-interventions-and-risk-communication) |

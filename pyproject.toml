@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openwindow"
-version = "0.0.1"
+version = "1.0.0"
 description = "OpenWindow Dhaka: air quality, weather and heat-stress forecasts with health advice for Dhaka."
 readme = "README.md"
 requires-python = ">=3.10"

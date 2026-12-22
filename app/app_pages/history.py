@@ -47,7 +47,10 @@ else:
             "tooltip": {"trigger": "axis"},
             "grid": {"left": 8, "right": 16, "top": 16, "bottom": 48, "containLabel": True},
             "dataset": {"source": line},
-            "xAxis": {"type": "category", "axisLabel": {"hideOverlap": True}},
+            "xAxis": {
+                "type": "category",
+                "axisLabel": {"hideOverlap": True, "alignMinLabel": "left"},
+            },
             "yAxis": {"type": "value"},
             "dataZoom": [{"type": "slider", "height": 24, "bottom": 8}],
             "series": [
@@ -80,7 +83,7 @@ st.echarts_chart(
         "tooltip": {},
         "grid": {"left": 8, "right": 8, "top": 8, "bottom": 64, "containLabel": True},
         "dataset": {"source": usual},
-        "xAxis": {"type": "category", "axisLabel": {"hideOverlap": True}},
+        "xAxis": {"type": "category", "axisLabel": {"hideOverlap": True, "alignMinLabel": "left"}},
         "yAxis": {"type": "category", "data": months, "inverse": True},
         "visualMap": {
             "min": 0,

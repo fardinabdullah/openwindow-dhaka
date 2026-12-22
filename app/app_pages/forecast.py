@@ -46,7 +46,7 @@ table = pd.DataFrame(
 AXES = {
     "tooltip": {"trigger": "axis"},
     "grid": {"left": 8, "right": 16, "top": 36, "bottom": 8, "containLabel": True},
-    "xAxis": {"type": "category", "axisLabel": {"hideOverlap": True}},
+    "xAxis": {"type": "category", "axisLabel": {"hideOverlap": True, "alignMinLabel": "left"}},
     "yAxis": {"type": "value"},
 }
 

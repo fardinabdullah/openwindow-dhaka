@@ -116,11 +116,11 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
 - [x] Suggest suitable venues (conferences and journals) and their requirements.
 
 ## Phase 10 — Polish and release
-- [ ] README: one-line summary, badges (live app, CI, licence), screenshots /
+- [x] README: one-line summary, badges (live app, CI, licence), screenshots /
       GIF, what it does for people, results vs baselines and CAMS, how to run,
       data sources and credits, limitations, note that it was built with AI
       assistance.
-- [ ] `CITATION.cff`, remove unused code, CI green.
-- [ ] Short portfolio text for my Fiverr/Upwork data gig, using the
+- [x] `CITATION.cff`, remove unused code, CI green.
+- [x] Short portfolio text for my Fiverr/Upwork data gig, using the
       cleaning report and dashboard.
-- [ ] Tag `v1.0` and create a GitHub Release.
+- [x] Tag `v1.0` and create a GitHub Release.

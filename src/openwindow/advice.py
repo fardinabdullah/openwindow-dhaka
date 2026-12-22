@@ -64,21 +64,6 @@ def aqi(pm25: float | None) -> int | None:
     return math.floor(slope * (truncate(pm25) - low) + index_low + 0.5)
 
 
-def nowcast(last_hours: pd.Series) -> float | None:
-    """EPA NowCast: a mean of the last 12 hours, with more weight on recent ones.
-
-    ``last_hours`` is hourly, oldest first, with missing hours as NaN. Two of the
-    last three hours must have a reading.
-    """
-    values = last_hours.to_numpy(dtype=float)[-12:][::-1]
-    if np.isfinite(values[:3]).sum() < 2:
-        return None
-    top = np.nanmax(values)
-    weight = max(0.5, np.nanmin(values) / top) if top > 0 else 1.0
-    weights = np.where(np.isfinite(values), weight ** np.arange(len(values)), 0)
-    return float(np.nansum(values * weights) / weights.sum())
-
-
 @dataclass(frozen=True)
 class Conditions:
     """The situation at one time. ``pm25_high`` is the top of the forecast range."""

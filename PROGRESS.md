@@ -286,3 +286,17 @@ One short entry per phase: date, what was done, key results, open questions.
 - **Rule, fixed before seeing the data:** for a forecast made at time t, CAMS is the newest run at least 10 hours old at t (ECMWF guarantees each run after 10 hours), at the grid point nearest to Dhaka. The 28-day correction stays the same.
 - Our model is not trained again and its test forecasts do not change. Only the two CAMS columns are scored again, on the hours where every method has a value. The result will be reported whatever it is, next to the old one.
 - [ ] Waiting for Fardin's Copernicus key.
+
+## 2026-12-22 — Phase 10: Polish and release
+
+**Done**
+- New README: screenshots, results next to the baselines and CAMS, limits, credits, AI help.
+- `CITATION.cff` and `docs/portfolio.md` (text for the data gig).
+- Removed the only unused function (`nowcast`). The first date on the forecast chart is no longer cut.
+- Release `v1.0`.
+
+**Open questions**
+- [ ] Copernicus key in `.env`: then download the real past CAMS forecasts and score them (`cams.py`).
+- [ ] Permission from Jahangirnagar University for the sensor data.
+- [ ] Bangla texts checked by a native speaker, health advice by a professional.
+- [ ] Look at the live check after 7 days, and at how many hours the hourly job misses.
