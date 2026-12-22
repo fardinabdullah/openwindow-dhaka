@@ -110,10 +110,10 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
 - [ ] Optional: a daily Telegram message with the forecast and advice.
 
 ## Phase 9 — Paper
-- [ ] `paper/outline.md`: research question, data, cleaning, methods,
+- [x] `paper/outline.md`: research question, data, cleaning, methods,
       baselines (including CAMS), results by horizon and season, limitations.
-- [ ] Final figures and tables (PNG + PDF) in one consistent style.
-- [ ] Suggest suitable venues (conferences and journals) and their requirements.
+- [x] Final figures and tables (PNG + PDF) in one consistent style.
+- [x] Suggest suitable venues (conferences and journals) and their requirements.
 
 ## Phase 10 — Polish and release
 - [ ] README: one-line summary, badges (live app, CI, licence), screenshots /

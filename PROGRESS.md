@@ -264,3 +264,18 @@ One short entry per phase: date, what was done, key results, open questions.
 - Home now shows the measured PM2.5 (median of the Dhaka sensors, read at most every 15 minutes), and our estimate next to it.
 - The window answer and the advice use the measurement. With fewer than 5 working sensors the page goes back to the estimate and says so.
 - The best hours still come from the forecast, which may be too low when the measured air is worse.
+
+## 2026-12-22 — Phase 9: Paper outline
+
+**Done**
+- `paper/outline.md`: question, related work, data, methods, results by horizon and season, limits, to-do list, venues.
+- `src/openwindow/paper.py`: four figures (PNG and PDF) and two tables, made only from the saved results. The final test was not run again.
+
+**Key results**
+- "LightGBM for Dhaka" is not new. Our contribution is the CAMS comparison, the clock repair and the leakage experiment.
+- Best venues: *Air Quality, Atmosphere & Health* (no fee by the subscription route) or *Environmental Data Science* (waiver possible). IDAA 2027 in Dhaka closes on 31 Dec 2026.
+
+**Open questions**
+- [ ] Copernicus ADS account: real past CAMS forecasts at 24, 48 and 72 h. Most important before submitting.
+- [ ] Read the related papers in full. So far mostly abstracts.
+- [ ] Supervisor, authors and venue.

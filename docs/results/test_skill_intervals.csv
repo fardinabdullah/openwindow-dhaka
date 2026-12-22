@@ -1,0 +1,26 @@
+reference,horizon,skill,low,high
+Same as now,1,9,7,11
+Same as now,6,39,35,42
+Same as now,24,24,21,26
+Same as now,48,30,26,33
+Same as now,72,32,29,35
+Usual level,1,53,51,56
+Usual level,6,21,17,25
+Usual level,24,14,10,19
+Usual level,48,9,5,14
+Usual level,72,8,5,12
+Linear regression,1,6,5,7
+Linear regression,6,9,7,12
+Linear regression,24,8,4,12
+Linear regression,48,9,5,13
+Linear regression,72,11,6,17
+CAMS corrected,1,54,50,57
+CAMS corrected,6,21,17,26
+CAMS corrected,24,15,8,21
+CAMS corrected,48,11,5,17
+CAMS corrected,72,11,4,17
+CAMS,1,70,67,73
+CAMS,6,50,45,54
+CAMS,24,45,40,50
+CAMS,48,42,36,47
+CAMS,72,41,35,47
