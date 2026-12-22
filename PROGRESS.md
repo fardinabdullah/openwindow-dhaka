@@ -279,3 +279,10 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Copernicus ADS account: real past CAMS forecasts at 24, 48 and 72 h. Most important before submitting.
 - [ ] Read the related papers in full. So far mostly abstracts.
 - [ ] Supervisor, authors and venue.
+
+## 2026-12-22 — After Phase 9: real past CAMS forecasts (in progress)
+
+- New `src/openwindow/cams.py`: downloads every CAMS run (July 2022 to March 2025) from the Copernicus Atmosphere Data Store.
+- **Rule, fixed before seeing the data:** for a forecast made at time t, CAMS is the newest run at least 10 hours old at t (ECMWF guarantees each run after 10 hours), at the grid point nearest to Dhaka. The 28-day correction stays the same.
+- Our model is not trained again and its test forecasts do not change. Only the two CAMS columns are scored again, on the hours where every method has a value. The result will be reported whatever it is, next to the old one.
+- [ ] Waiting for Fardin's Copernicus key.
