@@ -20,7 +20,6 @@ import io
 import os
 import zipfile
 from calendar import monthrange
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -71,32 +70,31 @@ def fetch(request: dict, target: Path, cfg: dict) -> None:
     client.retrieve(cfg["dataset"], request, str(target))
 
 
-def download(ranges: list[tuple[date, date]], folder: str, cfg: dict) -> list[str]:
-    """Save each period unchanged as one file. Periods we already have are skipped."""
-    now = datetime.now(DHAKA)
-    out_dir = RAW_DIR / folder / now.date().isoformat()
-    out_dir.mkdir(parents=True, exist_ok=True)
+def download(ranges: list[tuple[date, date]], folder: str, cfg: dict) -> str | None:
+    """Save each period unchanged as one file. Periods we already have are skipped.
 
-    def one(period: tuple[date, date]) -> str | None:
-        name = f"cams_{period[0]}_{period[1]}.zip"
+    One request at a time, and stop at the first error: the data store asks for this
+    and may disable accounts that send many requests at once or repeat bad ones.
+    Returns the error, or None if everything is here.
+    """
+    for start, end in ranges:
+        name = f"cams_{start}_{end}.zip"
         if any((RAW_DIR / folder).glob(f"*/{name}")):
-            return None
-        request, part = make_request(*period, cfg), out_dir / f"{name}.part"
+            continue
+        out_dir = RAW_DIR / folder / datetime.now(DHAKA).date().isoformat()
+        out_dir.mkdir(parents=True, exist_ok=True)
+        request, part = make_request(start, end, cfg), out_dir / f"{name}.part"
         try:
             fetch(request, part, cfg)
             content = part.read_bytes()
-            check_complete(read_zip(content), *period, cfg)
-        except Exception as err:  # one bad month must not stop the others
-            part.unlink(missing_ok=True)
-            return f"{name}: {err}"
+            check_complete(read_zip(content), start, end, cfg)
+        except Exception as err:  # the .part file is kept, so that we can look at it
+            return f"{name}: {type(err).__name__}: {err}"
         part.rename(out_dir / name)
         job = Job(folder, name, f"{cfg['url']} {cfg['dataset']}", request)
         append_manifest(out_dir, manifest_entry(job, content, out_dir / name, datetime.now(DHAKA)))
         print(f"saved {name} ({len(content):,} bytes)", flush=True)
-        return None
-
-    with ThreadPoolExecutor(cfg["workers"]) as pool:
-        return [failure for failure in pool.map(one, ranges) if failure]
+    return None
 
 
 def read_zip(content: bytes) -> pd.DataFrame:
@@ -212,11 +210,11 @@ def main() -> int:
     cfg = load_config("sources")["cams_forecasts"]
     if args.command == "try":
         day = datetime.now(DHAKA).date() - timedelta(days=3)
-        failures = download([(day, day)], TRY_FOLDER, cfg)
+        error = download([(day, day)], TRY_FOLDER, cfg)
     else:
-        failures = download(months(cfg["first_month"], cfg["last_month"]), FOLDER, cfg)
-    print("\n".join(["Failed:", *failures]) if failures else "All files are here.")
-    return int(bool(failures))
+        error = download(months(cfg["first_month"], cfg["last_month"]), FOLDER, cfg)
+    print(f"Stopped. {error}" if error else "All files are here.")
+    return int(bool(error))
 
 
 if __name__ == "__main__":

@@ -98,4 +98,3 @@ cams_forecasts:
   delay_h: 10                     # ECMWF guarantees each run 10 hours after its start
   max_lead_h: 95                  # 72 h ahead + a run that is up to 22 h old
   area: [24.0, 90.0, 23.6, 90.8]  # north, west, south, east: a few grid points
-  workers: 3

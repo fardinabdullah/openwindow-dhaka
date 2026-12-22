@@ -94,3 +94,18 @@ def test_only_the_cams_columns_change() -> None:
     pd.testing.assert_frame_equal(
         new[["origin", "truth", "LightGBM"]], old[["origin", "truth", "LightGBM"]]
     )
+
+
+def test_download_stops_at_the_first_error(tmp_path, monkeypatch) -> None:
+    """Repeating bad requests can get the account disabled."""
+    asked = []
+
+    def broken(request: dict, target, cfg: dict) -> None:
+        asked.append(request["date"])
+        raise OSError("not allowed")
+
+    monkeypatch.setattr(cams, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(cams, "fetch", broken)
+    error = cams.download(cams.months("2024-01", "2024-03"), "x", CFG)
+    assert "not allowed" in error
+    assert len(asked) == 1
