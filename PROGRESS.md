@@ -258,3 +258,9 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Ask the university department for permission and past data (important for the paper).
 - [ ] The low-cost sensors were never compared with the embassy monitor, which stopped in March 2025.
 - [ ] Optional Telegram message: not built. It needs Fardin's bot.
+
+## 2026-12-22 — After Phase 8: live reading on the Home page
+
+- Home now shows the measured PM2.5 (median of the Dhaka sensors, read at most every 15 minutes), and our estimate next to it.
+- The window answer and the advice use the measurement. With fewer than 5 working sensors the page goes back to the estimate and says so.
+- The best hours still come from the forecast, which may be too low when the measured air is worse.

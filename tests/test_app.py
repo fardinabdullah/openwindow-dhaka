@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import requests
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
@@ -37,10 +38,16 @@ def now() -> pd.Timestamp:
     return pd.Timestamp.now("Asia/Dhaka").floor("h")
 
 
+def no_internet(*_: object, **__: object) -> None:
+    """Tests never call the real sensors."""
+    raise requests.ConnectionError
+
+
 @pytest.fixture
 def app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> AppTest:
     st.cache_data.clear()
     monkeypatch.setenv("OPENWINDOW_DATA", str(tmp_path))
+    monkeypatch.setattr(requests, "get", no_internet)
     return AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=30)
 
 
@@ -79,6 +86,47 @@ def test_missing_and_finished_forecasts_show_no_numbers(app: AppTest, tmp_path: 
     assert not app.exception
     assert "cannot be loaded" in app.error[0].value
     assert not app.metric
+
+
+class FakeSensors:
+    """The reply of the sensor map, with a number of equal sensors."""
+
+    def __init__(self, count: int, pm02: float) -> None:
+        stamp = pd.Timestamp.now("UTC").isoformat()
+        self.sensor = {"latitude": 23.78, "longitude": 90.4, "pm02": pm02, "rhum": 50,
+                       "model": "O-1PST", "offline": False, "timestamp": stamp}  # fmt: skip
+        self.count = count
+
+    def raise_for_status(self) -> None: ...
+
+    def json(self) -> list[dict]:
+        return [self.sensor] * self.count
+
+
+@pytest.mark.parametrize("language", ["en", "bn"])
+def test_home_prefers_the_measurement(
+    app: AppTest, tmp_path: Path, now, monkeypatch: pytest.MonkeyPatch, language: str
+) -> None:
+    write_data(tmp_path, now, now, pm25=180)
+    monkeypatch.setattr(requests, "get", lambda *a, **k: FakeSensors(9, pm02=5))
+    app.query_params["lang"] = language
+    app.run()
+    assert not app.exception
+    shown = texts(app)
+    assert "{" not in shown
+    assert not app.error  # clean measured air, although our estimate is 180
+    if language == "en":
+        assert "Measured in Dhaka" in shown
+        assert "Our estimate: 180" in shown
+
+
+def test_too_few_sensors_fall_back_to_the_estimate(
+    app: AppTest, tmp_path: Path, now, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_data(tmp_path, now, now)
+    monkeypatch.setattr(requests, "get", lambda *a, **k: FakeSensors(4, pm02=5))
+    app.run()
+    assert "This is an estimate, not a measurement" in texts(app)
 
 
 def test_missing_history_is_explained(app: AppTest) -> None:

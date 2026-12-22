@@ -15,6 +15,7 @@ import streamlit as st
 
 from openwindow.advice import in_bangla_digits
 from openwindow.config import load_config
+from openwindow.track import city_reading
 
 CFG = load_config("app")
 DHAKA = ZoneInfo("Asia/Dhaka")
@@ -83,6 +84,23 @@ def load_forecast() -> tuple[dict, pd.DataFrame]:
     if age.total_seconds() > CFG["old_after_hours"] * 3600:
         st.warning(t("old_data"), icon=":material/schedule:")
     return info, ahead
+
+
+@st.cache_data(ttl=CFG["cache_minutes"] * 60, show_spinner=False, max_entries=1)
+def live_reading() -> dict | None:
+    """PM2.5 measured in Dhaka now, or None if the sensors cannot be read.
+
+    The answer is kept for some minutes for all visitors, also when it is None,
+    so a problem at the source does not slow down every page view.
+    """
+    try:
+        reply = requests.get(load_config("sources")["airgradient"]["url"], timeout=10)
+        reply.raise_for_status()
+        when = pd.Timestamp(now())
+        reading = city_reading(reply.json(), when)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+    return reading and reading | {"read_at": when}
 
 
 def load_table(name: str) -> pd.DataFrame:

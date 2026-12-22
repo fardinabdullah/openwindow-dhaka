@@ -10,8 +10,8 @@ advice in English and Bangla.
 
 > ⚠️ Student project. Not an official warning service.
 
-**Status:** Phase 7 done: the dashboard is online, in English and Bangla. There is no live
-PM2.5 monitor yet, so the app shows an *estimate* (average error 32 µg/m³ in 2023), and says so.
+**Status:** Phase 7 done: the dashboard is online, in English and Bangla. "Now" comes from
+open low-cost sensors in Dhaka. The coming days are an *estimate* (average error 32 µg/m³ in 2023), and the app says so.
 The [health advice has its sources and limits](docs/advice_sources.md). On 15 months of unseen data, our model beat CAMS and all simple
 baselines on average at 1 to 72 hours, but it misses sudden peaks:
 [forecast report](docs/forecast_report.md). Also read the

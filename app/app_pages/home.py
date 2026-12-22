@@ -4,15 +4,16 @@ from html import escape
 
 import pandas as pd
 import streamlit as st
-from common import CFG, clock, load_forecast, num, pick, t
+from common import CFG, clock, live_reading, load_forecast, num, pick, t
 
 from openwindow import advice
 
 info, hours = load_forecast()
 now = hours.iloc[0]
-conditions = advice.Conditions(
-    now["pm25"], now["temp_c"], now["humidity"], now["rain_mm"], now["high"]
-)
+live = live_reading()
+# A measurement is better than our estimate. Without one, the estimate is used.
+pm25, high = (live["pm25"], None) if live else (now["pm25"], now["high"])
+conditions = advice.Conditions(pm25, now["temp_c"], now["humidity"], now["rain_mm"], high)
 result = advice.full_advice(conditions, hours)
 answer = advice.window_answer(conditions)
 
@@ -22,16 +23,25 @@ icon = {"open": ":material/check_circle:", "closed": ":material/block:"}.get(ans
 box(f"**{pick(result['window'])}**", icon=icon or ":material/info:")
 
 # A small coloured card: Streamlit has no element with the official AQI colours.
+expected = t("range", low=round(now["low"]), high=round(now["high"]))
+if live:
+    detail = t("sensors", n=live["sensors"], low=round(live["lowest"]), high=round(live["highest"]))
+else:
+    detail = expected
 back, front = CFG["aqi_colors"][conditions.air]
 st.html(
     f"""<div style="background:{back};color:{front};border-radius:12px;padding:14px 18px">
     <div style="font-size:1.9rem;font-weight:700;line-height:1.2">
       AQI {num(result["aqi"])} · {escape(pick(result["air"]))}</div>
-    <div style="font-size:1rem">{t("pm25")}: {num(round(now["pm25"]))} µg/m³,
-      {t("range", low=round(now["low"]), high=round(now["high"]))}</div></div>"""
+    <div style="font-size:1rem">{t("pm25")}: {num(round(pm25))} µg/m³,
+      {detail}</div></div>"""
 )
 made = clock(pd.Timestamp(info["made_at"]))
-st.caption(f"{t('updated', time=clock(hours.index[0]), made=made)} {t('estimate')} {t('who')}.")
+if live:
+    ours = f"{t('our_estimate')}: {num(round(now['pm25']))} µg/m³, {expected}."
+    st.caption(f"{t('measured', time=clock(live['read_at']))} {ours} {t('who')}.")
+else:
+    st.caption(f"{t('updated', time=clock(hours.index[0]), made=made)} {t('estimate')} {t('who')}.")
 
 with st.container(horizontal=True):
     st.metric(t("temperature"), f"{num(round(now['temp_c']))} °C", border=True)
