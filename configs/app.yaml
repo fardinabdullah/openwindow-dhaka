@@ -1,0 +1,88 @@
+# Settings and texts of the dashboard. Keep "en" and "bn" together.
+data_url: "https://raw.githubusercontent.com/fardinabdullah/openwindow-dhaka/data"
+repo_url: "https://github.com/fardinabdullah/openwindow-dhaka"
+cache_minutes: 15
+old_after_hours: 30               # the daily job runs every 24 hours
+forecast_hours: 72
+
+aqi_colors:                       # official EPA colours: background, text
+  Good: ["#00e400", "#000000"]
+  Moderate: ["#ffff00", "#000000"]
+  Unhealthy for sensitive groups: ["#ff7e00", "#000000"]
+  Unhealthy: ["#ff0000", "#ffffff"]
+  Very unhealthy: ["#8f3f97", "#ffffff"]
+  Hazardous: ["#7e0023", "#ffffff"]
+
+# Final test, docs/results/test_by_horizon.csv: mean absolute error, ug/m3
+accuracy:
+  - {method: {en: Our model, bn: আমাদের মডেল}, h1: 17.5, h24: 32.2, h72: 34.5}
+  - {method: {en: Same as now, bn: এখনকার মতোই থাকবে}, h1: 19.3, h24: 42.3, h72: 50.9}
+  - {method: {en: "CAMS, corrected", bn: "CAMS, সংশোধিত"}, h1: 37.8, h24: 37.7, h72: 38.6}
+  - {method: {en: "CAMS, original", bn: "CAMS, মূল"}, h1: 59.2, h24: 58.9, h72: 58.6}
+
+days: {en: [Mon, Tue, Wed, Thu, Fri, Sat, Sun], bn: [সোম, মঙ্গল, বুধ, বৃহঃ, শুক্র, শনি, রবি]}
+months: {en: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec],
+         bn: [জানু, ফেব্রু, মার্চ, এপ্রিল, মে, জুন, জুলাই, আগস্ট, সেপ্টে, অক্টো, নভে, ডিসে]}
+
+text:
+  home: {en: Today, bn: আজ}
+  forecast: {en: Forecast, bn: পূর্বাভাস}
+  history: {en: History, bn: ইতিহাস}
+  about: {en: About, bn: পরিচিতি}
+  question: {en: "Should I open my window now?", bn: "এখন কি জানালা খুলব?"}
+  updated: {en: "Dhaka, {time}. Forecast from {made}.", bn: "ঢাকা, {time}। পূর্বাভাস তৈরি: {made}।"}
+  estimate: {en: "This is an estimate, not a measurement. It uses the CAMS and weather forecasts, corrected with past readings of the US Embassy monitor.", bn: "এটি অনুমান, সরাসরি পরিমাপ নয়। CAMS ও আবহাওয়ার পূর্বাভাস থেকে তৈরি, মার্কিন দূতাবাসের আগের পরিমাপ দিয়ে সংশোধিত।"}
+  no_data: {en: The forecast cannot be loaded now. Please try again later., bn: এখন পূর্বাভাস দেখানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।}
+  no_history: {en: The history data is not online yet., bn: আগের বছরের তথ্য এখনো অনলাইনে নেই।}
+  old_data: {en: "This forecast is old. The daily update may have failed, so be careful.", bn: "পূর্বাভাসটি পুরোনো। দৈনিক হালনাগাদে সমস্যা হতে পারে, তাই সাবধানে ব্যবহার করুন।"}
+  pm25: {en: PM2.5, bn: পিএম ২.৫}
+  who: {en: "WHO 24-hour guideline: 15 µg/m³", bn: "WHO-এর ২৪ ঘণ্টার নির্দেশিকা: ১৫ µg/m³"}
+  range: {en: "probably {low} to {high} µg/m³", bn: "সম্ভবত {low} থেকে {high} µg/m³"}
+  temperature: {en: Temperature, bn: তাপমাত্রা}
+  feels: {en: Feels like, bn: অনুভূত হয়}
+  rain_chance: {en: Rain chance, bn: বৃষ্টির সম্ভাবনা}
+  wind: {en: Wind, bn: বাতাসের গতি}
+  kmh: {en: km/h, bn: কিমি/ঘণ্টা}
+  best_title: {en: Best time to go outside, bn: বাইরে যাওয়ার ভালো সময়}
+  best_airing: {en: "The least polluted time to air your room: {start} to {end}.", bn: "ঘরে বাতাস ঢোকানোর তুলনামূলক কম দূষিত সময়: {start} থেকে {end}।"}
+  advice_title: {en: Advice for you, bn: আপনার জন্য পরামর্শ}
+  notes_title: {en: Please also know, bn: আরও জেনে রাখুন}
+  next_days: {en: The next days, bn: আগামী কয়েক দিন}
+  next_days_note: {en: "Mean PM2.5 of each day (µg/m³; today, only the hours left) and the best 3 hours outside.", bn: "প্রতিদিনের গড় পিএম ২.৫ (µg/m³; আজকের জন্য শুধু বাকি সময়) এবং বাইরে থাকার ভালো ৩ ঘণ্টা।"}
+  day: {en: Day, bn: দিন}
+  category: {en: Air, bn: বাতাস}
+  best_hours: {en: Best hours, bn: ভালো সময়}
+  max_feels: {en: Hottest (feels like), bn: সর্বোচ্চ অনুভূত তাপ}
+  chart_air: {en: "PM2.5 in the next 3 days, µg/m³", bn: "আগামী ৩ দিনের পিএম ২.৫, µg/m³"}
+  chart_air_note: {en: The shaded area is the 80 % range. Sudden peaks can be higher., bn: হালকা রঙের অংশে ৮০% সম্ভাব্য সীমা দেখানো হয়েছে। হঠাৎ দূষণ আরও বেশি হতে পারে।}
+  chart_temp: {en: "Temperature and feels-like, °C", bn: "তাপমাত্রা ও অনুভূত তাপ, °C"}
+  chart_rain: {en: Rain chance %, bn: "বৃষ্টির সম্ভাবনা, %"}
+  expected: {en: Forecast, bn: পূর্বাভাস}
+  low: {en: Low, bn: সর্বনিম্ন}
+  high: {en: High, bn: সর্বোচ্চ}
+  unhealthy_line: {en: Unhealthy, bn: অস্বাস্থ্যকর}
+  weather_by: {en: "Weather: professional forecasts (ECMWF, NOAA) by Open-Meteo.", bn: "আবহাওয়া: পেশাদার পূর্বাভাস (ECMWF, NOAA), Open-Meteo-এর মাধ্যমে।"}
+  history_note: {en: "Daily mean at the US Embassy monitor, March 2016 to March 2025. Gaps are days without enough data.", bn: "মার্কিন দূতাবাসের মনিটরে দৈনিক গড়, মার্চ ২০১৬ থেকে মার্চ ২০২৫। ফাঁকা অংশে যথেষ্ট তথ্য নেই।"}
+  from: {en: From, bn: শুরু}
+  to: {en: To, bn: শেষ}
+  dates_wrong: {en: The first date must be before the last date., bn: শুরুর তারিখ শেষের তারিখের আগে হতে হবে।}
+  no_days: {en: There is no data in this period., bn: এই সময়ে কোনো তথ্য নেই।}
+  days_measured: {en: Days with data, bn: তথ্য আছে এমন দিন}
+  mean: {en: Mean PM2.5, bn: গড় পিএম ২.৫}
+  above_who: {en: Days above WHO guideline, bn: WHO সীমার ওপরে}
+  worst_day: {en: Worst day, bn: সবচেয়ে খারাপ দিন}
+  seasons_title: {en: "When is the air usually bad?", bn: "সাধারণত কখন বাতাস খারাপ থাকে?"}
+  seasons_note: {en: "Typical (median) PM2.5 in µg/m³ for each month and hour. Winter nights are the worst, monsoon days the best.", bn: "প্রতি মাস ও ঘণ্টার সাধারণ (মধ্যক) পিএম ২.৫, µg/m³। শীতের রাত সবচেয়ে খারাপ, বর্ষাকাল সবচেয়ে ভালো।"}
+  how_title: {en: "How does it work?", bn: "এটি কীভাবে কাজ করে?"}
+  how: {en: "Every morning a program collects the weather forecast and the CAMS air quality forecast. CAMS is far too low for Dhaka, so our model corrects it. The model learned from nine years of readings at the US Embassy. Then fixed rules, based on EPA, WHO and US weather service guidance, turn the numbers into advice.", bn: "প্রতিদিন ভোরে একটি প্রোগ্রাম আবহাওয়া ও CAMS বায়ুমানের পূর্বাভাস সংগ্রহ করে। CAMS ঢাকার দূষণ অনেক কম দেখায়, তাই আমাদের মডেল তা সংশোধন করে। মডেলটি মার্কিন দূতাবাসের নয় বছরের পরিমাপ থেকে শিখেছে। এরপর EPA, WHO ও মার্কিন আবহাওয়া সেবার নির্দেশনার ভিত্তিতে তৈরি নিয়ম সংখ্যাগুলোকে পরামর্শে বদলে দেয়।"}
+  accuracy_title: {en: "How good is it?", bn: "এটি কতটা নির্ভুল?"}
+  accuracy_app: {en: "The estimate in this app was wrong by {mae} µg/m³ on average in {year}, a year it had not seen. In winter it was {winter}. Simply using the usual level for the month and hour was wrong by {usual}. On average it was {bias} too low.", bn: "এই অ্যাপের অনুমানে {year} সালে গড় ভুল ছিল {mae} µg/m³, যে বছরের তথ্য মডেল আগে দেখেনি। শীতে গড় ভুল ছিল {winter}। শুধু মাস ও ঘণ্টার সাধারণ মান ধরলে ভুল হতো {usual}। গড়ে অনুমান {bias} কম ছিল।"}
+  accuracy_model: {en: "With live measurements, our research model is better. This is its final test on January 2024 to March 2025 (average error in µg/m³, lower is better). The app will use it when a live monitor is connected.", bn: "সরাসরি পরিমাপ থাকলে আমাদের গবেষণার মডেল আরও ভালো কাজ করে। নিচে জানুয়ারি ২০২৪ থেকে মার্চ ২০২৫ পর্যন্ত চূড়ান্ত পরীক্ষার ফল (গড় ভুল, µg/m³, কম মানে ভালো)। সরাসরি তথ্য যুক্ত হলে অ্যাপে এই মডেল ব্যবহার করা হবে।"}
+  method: {en: Method, bn: পদ্ধতি}
+  ahead_1: {en: 1 hour ahead, bn: ১ ঘণ্টা আগে}
+  ahead_24: {en: 24 hours ahead, bn: ২৪ ঘণ্টা আগে}
+  ahead_72: {en: 72 hours ahead, bn: ৭২ ঘণ্টা আগে}
+  limits_title: {en: What it cannot do, bn: যা এটি পারে না}
+  limits: {en: "- It learned from one monitor, so your area can be different.\n- It often misses sudden pollution peaks.\n- AQI categories are made for 24-hour means. For single hours they are only a rough guide.\n- The feels-like temperature is for shade. In full sun it can feel up to 8 °C hotter.\n- No health professional has reviewed the advice. Ask a doctor about your own health.", bn: "- মডেলটি একটি মাত্র মনিটর থেকে শিখেছে, তাই আপনার এলাকায় অবস্থা ভিন্ন হতে পারে।\n- হঠাৎ বেড়ে যাওয়া দূষণ এটি অনেক সময় ধরতে পারে না।\n- AQI শ্রেণি ২৪ ঘণ্টার গড়ের জন্য তৈরি। এক ঘণ্টার জন্য এটি মোটামুটি ধারণা দেয়।\n- অনুভূত তাপমাত্রা ছায়ার জন্য। কড়া রোদে ৮ °C পর্যন্ত বেশি গরম লাগতে পারে।\n- কোনো চিকিৎসক এই পরামর্শ যাচাই করেননি। নিজের স্বাস্থ্যের জন্য ডাক্তারের পরামর্শ নিন।"}
+  sources_title: {en: Data and thanks, bn: তথ্যের উৎস ও কৃতজ্ঞতা}
+  sources: {en: "- PM2.5 record: U.S. Department of State and AirNow\n- Weather: [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0), ECMWF, NOAA\n- Air quality forecast: CAMS, Copernicus Atmosphere Monitoring Service. Neither the European Commission nor ECMWF is responsible for any use of it.\n- Health advice: US EPA, WHO, US National Weather Service ([details]({repo}/blob/main/docs/advice_sources.md))\n- [Code, reports and accuracy]({repo}). Built with AI assistance (Claude).", bn: "- পিএম ২.৫-এর রেকর্ড: U.S. Department of State ও AirNow\n- আবহাওয়া: [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0), ECMWF, NOAA\n- বায়ুমানের পূর্বাভাস: CAMS, Copernicus Atmosphere Monitoring Service। এর ব্যবহারের জন্য ইউরোপীয় কমিশন বা ECMWF দায়ী নয়।\n- স্বাস্থ্য পরামর্শ: US EPA, WHO, US National Weather Service ([বিস্তারিত]({repo}/blob/main/docs/advice_sources.md))\n- [কোড, প্রতিবেদন ও নির্ভুলতা]({repo})। এআই (Claude)-এর সহায়তায় তৈরি।"}

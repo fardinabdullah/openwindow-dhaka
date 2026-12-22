@@ -1,0 +1,17 @@
+[theme]
+headingFontSizes = ["2rem", "1.4rem", "1.2rem", "1.1rem", "1rem", "0.9rem"]
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+[theme.light]
+primaryColor = "#1d63b8"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894"]
+chartSequentialColors = ["#e6f1fe", "#cce3fd", "#a8cffb", "#80b8f8", "#58a0f3", "#338ced", "#2673cc", "#1b5caa", "#124a8c", "#0e3d7e"]
+
+[theme.dark]
+primaryColor = "#3b82d6"
+chartCategoricalColors = ["#5aa2f0", "#f78c55", "#2fcfae"]
+chartSequentialColors = ["#e6f1fe", "#cce3fd", "#a8cffb", "#80b8f8", "#58a0f3", "#338ced", "#2673cc", "#1b5caa", "#124a8c", "#0e3d7e"]
+
+[browser]
+gatherUsageStats = false

@@ -213,3 +213,24 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Fardin (and one or two other people) to check the Bangla texts.
 - [ ] Phase 7 needs a forecast for EVERY hour up to 72. The tested model has only 1, 6, 24, 48 and 72 h.
 - [ ] OpenAQ key: needed for the live values in the app.
+
+## 2026-12-22 — Phase 7: Dashboard (deployment still open)
+
+**Done**
+- Streamlit app in English and Bangla: Home, Forecast, History, About. Checked at phone and desktop size.
+- `predict.py`: an hourly forecast for the next 3 days. The daily job now writes it to `latest/forecast.json` on the `data` branch, and the app reads it.
+- Tests open every page in both languages, and check missing and old forecasts.
+
+**Decisions**
+- Without a live monitor the tested model cannot run. The app shows an estimate (CAMS + weather + calendar) and says so.
+- Choices for the estimate were made on 2023 only. The test period was not used to score it.
+
+**Key results**
+- Estimate, average error in 2023: 32.2 µg/m³ (winter 48.1). Usual level for month and hour: 39.5. It was 16 too low on average.
+- Real CAMS forecasts 1 to 3 days ahead may be a little worse than this check, because the CAMS archive keeps only the newest forecast.
+
+**Open questions**
+- [ ] Deploy on Streamlit Community Cloud (Fardin's account), then tag `v0.1`.
+- [ ] May the two history tables (54 KB, processed data) go on the `data` branch? Until then the History page works only on the laptop.
+- [ ] OpenAQ key: live PM2.5, so the tested model can be used.
+- [ ] The first scheduled daily run (05:07 on 22 Dec) had not started at 08:30.

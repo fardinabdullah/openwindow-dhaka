@@ -59,6 +59,7 @@ history:
 daily:
   past_days: 2                    # also keep the last 2 days (recent model values)
   weather_forecast_days: 5
+  weather_extra: [precipitation_probability]   # only for the app
   weather_models: [ecmwf_ifs025, gfs_seamless]
   weather_meta_models: [ecmwf_ifs025, ncep_gfs025, ncep_gfs013]
   cams_forecast_days: 5

@@ -93,14 +93,14 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
 - [x] Every message in English and Bangla. Tests for the category boundaries.
 
 ## Phase 7 — Dashboard
-- [ ] Streamlit app:
+- [x] Streamlit app:
       - Home: current AQI with colour, temperature, feels-like, rain chance,
         and today's advice.
       - Forecast: hourly and 3-day charts with uncertainty bands, best hours.
       - History: explorer with date filters and seasonal patterns.
       - About: how it works, data sources, accuracy, disclaimer.
-- [ ] English / Bangla toggle. Mobile-friendly. Fast to load.
-- [ ] The app reads the latest forecast produced by the daily job.
+- [x] English / Bangla toggle. Mobile-friendly. Fast to load.
+- [x] The app reads the latest forecast produced by the daily job.
 - [ ] Deploy free (Streamlit Community Cloud); teach me each step. Tag `v0.1`.
 
 ## Phase 8 — Automation and live evaluation

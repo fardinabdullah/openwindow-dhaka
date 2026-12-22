@@ -47,6 +47,12 @@ def pick_lead(previous_runs: pd.DataFrame, day: int) -> pd.DataFrame:
     return table.assign(rain=table["rain"].shift(-1))
 
 
+def pick_forecast(forecast: pd.DataFrame) -> pd.DataFrame:
+    """Today's forecast with our short names. Rain moves to the hour it falls in."""
+    table = _tidy(forecast[list(VARIABLES.values())].set_axis(list(VARIABLES), axis=1))
+    return table.assign(rain=table["rain"].shift(-1))
+
+
 def pick_archive(era5: pd.DataFrame) -> pd.DataFrame:
     """Past weather with our short names. Expects cleaned rain times."""
     return _tidy(era5[list(VARIABLES.values())].set_axis(list(VARIABLES), axis=1))

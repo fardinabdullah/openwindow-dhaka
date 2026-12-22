@@ -37,6 +37,11 @@ jobs:
           pip install -e . --no-deps
       - name: Collect today's forecasts
         run: python -m openwindow.collect daily --out data-branch/daily
+      - name: Make the forecast for the app
+        # Also runs if one source failed: it uses the newest complete download,
+        # and the app warns people when that one is old.
+        if: ${{ !cancelled() }}
+        run: python -m openwindow.predict publish --out data-branch
       - name: Save to the data branch
         # Runs even if one source failed, so the other files are kept.
         # The job still shows as failed, and GitHub sends an email.

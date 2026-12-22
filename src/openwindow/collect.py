@@ -172,7 +172,7 @@ def daily_jobs() -> list[Job]:
             f"weather_forecast_{model}.json",
             om["forecast_url"],
             open_meteo_params(
-                om["weather_hourly"],
+                [*om["weather_hourly"], *day["weather_extra"]],
                 models=model,
                 past_days=day["past_days"],
                 forecast_days=day["weather_forecast_days"],

@@ -1,0 +1,103 @@
+"""Open every page of the dashboard in both languages with a small fake forecast."""
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = ["home", "forecast", "history", "about"]
+
+
+def write_data(folder: Path, start: pd.Timestamp, made: pd.Timestamp, pm25: float = 180) -> None:
+    times = pd.date_range(start, periods=100, freq="h")
+    row = {"pm25": pm25, "low": 120, "high": 260, "temp_c": 20, "humidity": 60, "feels_c": 20,
+           "rain_mm": 0, "rain_chance": 5, "wind_kmh": 6}  # fmt: skip
+    model = {"check_mae": 32.2, "check_year": 2023, "check_mae_by_season": {"Winter": 48.1},
+             "usual_level_mae": 39.5, "check_bias": -16.0}  # fmt: skip
+    info = {"kind": "estimate", "made_at": made.isoformat(), "model": model,
+            "hours": [{"time": x.isoformat(), **row} for x in times]}  # fmt: skip
+    (folder / "latest").mkdir()
+    (folder / "history").mkdir()
+    (folder / "latest/forecast.json").write_text(json.dumps(info), encoding="utf-8")
+    days = pd.date_range("2024-01-01", "2025-03-24", freq="D").strftime("%Y-%m-%d")
+    pd.DataFrame({"date": days, "pm25": np.linspace(20, 300, len(days))}).to_csv(
+        folder / "history/daily.csv", index=False
+    )
+    grid = pd.MultiIndex.from_product([range(1, 13), range(24)], names=["month", "hour"])
+    pd.DataFrame({"pm25": 50.0}, index=grid).to_csv(folder / "history/month_hour.csv")
+
+
+@pytest.fixture
+def now() -> pd.Timestamp:
+    return pd.Timestamp.now("Asia/Dhaka").floor("h")
+
+
+@pytest.fixture
+def app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> AppTest:
+    import streamlit as st
+
+    st.cache_data.clear()
+    monkeypatch.setenv("OPENWINDOW_DATA", str(tmp_path))
+    return AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=30)
+
+
+def texts(app: AppTest) -> str:
+    kinds = (app.markdown, app.caption, app.title, app.error, app.warning, app.success)
+    return " ".join(x.value for kind in kinds for x in kind)
+
+
+@pytest.mark.parametrize("language", ["en", "bn"])
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_open(app: AppTest, tmp_path: Path, now, page: str, language: str) -> None:
+    write_data(tmp_path, now, now)
+    app.run()
+    app.session_state["lang"] = language
+    app.switch_page(f"app_pages/{page}.py").run()
+    assert not app.exception
+    shown = texts(app)
+    assert ("Not an official warning service" in shown) == (language == "en")
+    assert ("সরকারি সতর্কতা সেবা নয়" in shown) == (language == "bn")
+    assert "{" not in shown
+
+
+def test_home_says_that_the_value_is_an_estimate(app: AppTest, tmp_path: Path, now) -> None:
+    write_data(tmp_path, now, now)
+    app.run()
+    assert "This is an estimate, not a measurement" in texts(app)
+    assert "keep it closed" in app.error[0].value
+
+
+def test_missing_and_finished_forecasts_show_no_numbers(app: AppTest, tmp_path: Path, now) -> None:
+    app.run()  # no file at all
+    assert not app.exception
+    assert "cannot be loaded" in app.error[0].value
+    write_data(tmp_path, now - pd.Timedelta(days=30), now - pd.Timedelta(days=30))
+    app.run()
+    assert not app.exception
+    assert "cannot be loaded" in app.error[0].value
+    assert not app.metric
+
+
+def test_missing_history_is_explained(app: AppTest) -> None:
+    app.run()
+    app.switch_page("app_pages/history.py").run()
+    assert not app.exception
+    assert "not online yet" in app.info[0].value
+
+
+def test_language_from_the_link(app: AppTest, tmp_path: Path, now) -> None:
+    write_data(tmp_path, now, now)
+    app.query_params["lang"] = "bn"
+    app.run()
+    assert "জানালা" in app.title[0].value
+
+
+def test_old_forecast_gives_a_warning(app: AppTest, tmp_path: Path, now) -> None:
+    write_data(tmp_path, now - pd.Timedelta(hours=40), now - pd.Timedelta(hours=40))
+    app.run()
+    assert "old" in app.warning[0].value
+    assert app.metric
