@@ -234,3 +234,26 @@ One short entry per phase: date, what was done, key results, open questions.
 - [x] The two history tables (54 KB, processed data) may go on the `data` branch: Fardin said yes.
 - [ ] OpenAQ key: live PM2.5, so the tested model can be used.
 - [ ] The first scheduled daily run (05:07 on 22 Dec) had not started at 08:30.
+
+## 2026-12-22 — Phase 8: Automation and live evaluation
+
+**Done**
+- New hourly job: reads the open low-cost sensors in Dhaka and saves the city median (`track.py observe`).
+- Daily job: collect, forecast, keep every forecast, compare older ones with the measurements (`track.py score`). Backup start at 07:37.
+- About page: a live check next to CAMS. It shows numbers after 7 days with measurements.
+
+**Decisions**
+- Live PM2.5 without a key: about 14 working sensors in Dhaka city (18 with Savar), run by Jahangirnagar University, on the AirGradient map.
+- Sensor values get the US EPA correction. Faulty, old and indoor sensors are left out. At least 5 must work.
+- Only the median is saved: no clear licence for the data was found.
+- A forecast is scored only for hours after its data was collected, and only the first forecast of each day counts.
+
+**Key results**
+- First reading, 22 Dec 09:00: median 269 µg/m³. Our estimate for that hour: 215 (range 140 to 309). One hour proves nothing yet.
+
+**Open questions**
+- [ ] Do the scheduled runs start by themselves? None had started by 10:00 on 22 Dec.
+- [ ] Look at the live check after 7 days.
+- [ ] Ask the university department for permission and past data (important for the paper).
+- [ ] The low-cost sensors were never compared with the embassy monitor, which stopped in March 2025.
+- [ ] Optional Telegram message: not built. It needs Fardin's bot.

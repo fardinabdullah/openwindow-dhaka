@@ -4,7 +4,9 @@ import json
 
 import pandas as pd
 import streamlit as st
-from common import CFG, num, pick, read_data, t
+from common import CFG, day_name, num, pick, read_data, t
+
+from openwindow.config import load_config
 
 st.title(t("about"), anchor=False)
 st.subheader(t("how_title"), anchor=False)
@@ -32,6 +34,30 @@ rows = [
     for row in CFG["accuracy"]
 ]
 st.table(pd.DataFrame(rows).set_index(t("method")), alt=t("accuracy_title"))
+
+st.subheader(t("live_title"), anchor=False)
+st.markdown(t("live_note"))
+try:
+    live = json.loads(read_data("latest/accuracy.json"))
+except (OSError, ValueError):
+    live = {"days": 0}
+min_days = load_config("sources")["tracking"]["min_days"]
+if live["days"] < min_days:
+    st.info(t("live_wait", days=live["days"], min_days=min_days), icon=":material/hourglass_top:")
+else:
+    since, until = (day_name(pd.Timestamp(live[key])) for key in ("since", "until"))
+    st.markdown(t("live_since", since=since, until=until))
+    rows = [
+        {
+            t("days_ahead"): num(row["lead_day"]),
+            t("our_estimate"): num(row["ours"]),
+            t("cams_original"): num(row["cams"]),
+            t("usual_level"): num(row["usual"]),
+            t("hours_checked"): num(row["hours"]),
+        }
+        for row in live["by_lead_day"]
+    ]
+    st.table(pd.DataFrame(rows).set_index(t("days_ahead")), alt=t("live_title"))
 
 st.subheader(t("limits_title"), anchor=False)
 st.markdown(t("limits"))

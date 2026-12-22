@@ -51,6 +51,14 @@ It reads the newest forecast from the `data` branch. To use your own files inste
 `python -m openwindow.predict` (`train`, `history`, then `publish`) and set `OPENWINDOW_DATA` to
 their folder.
 
+## What runs by itself
+
+- **Every hour:** read the open low-cost sensors in Dhaka and save the city median (`openwindow.track observe`).
+- **Every day at 05:07:** collect the forecasts, make ours, and compare older forecasts with the
+  measurements, next to CAMS (`openwindow.track score`). A backup run starts at 07:37.
+
+GitHub Actions runs both and saves to the `data` branch. The app reads from there.
+
 ## Why we do not forecast the weather ourselves
 
 We forecast only PM2.5. For temperature, rain and wind we show professional forecasts, and

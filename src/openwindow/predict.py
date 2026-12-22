@@ -166,6 +166,12 @@ def publish(daily: Path, out: Path) -> dict:
     table = table[known]
     if table.empty:
         raise ValueError("the forecast has no complete hour")
+    # Keep every forecast as it was made, so it can be checked later (track.py).
+    kept = out / "forecasts" / run_day.strftime("%Y") / f"{run.parent.name}_{run.name}.csv"
+    if not kept.exists():
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        columns = table[["pm25", "low", "high"]].assign(cams=x["cams"]).round(1)
+        columns.to_csv(kept, index_label="time", lineterminator="\n")
     meta = json.loads((out / "model" / "estimate.json").read_text(encoding="utf-8"))
     hours = table.round(1).astype(object).where(table.notna(), None)
     result = {

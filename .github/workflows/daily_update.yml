@@ -5,6 +5,8 @@ on:
     # 23:07 UTC = 05:07 in Dhaka (UTC+6). GitHub may start it some minutes late.
     # The CAMS 12 UTC forecast is ready at about 21:45 UTC.
     - cron: "7 23 * * *"
+    # A second chance at 07:37 in Dhaka, because GitHub sometimes skips a run.
+    - cron: "37 1 * * *"
   workflow_dispatch: # adds a "Run workflow" button for manual runs
 
 permissions:
@@ -42,18 +44,12 @@ jobs:
         # and the app warns people when that one is old.
         if: ${{ !cancelled() }}
         run: python -m openwindow.predict publish --out data-branch
+      - name: Compare older forecasts with measurements
+        if: ${{ !cancelled() }}
+        run: python -m openwindow.track score --out data-branch
       - name: Save to the data branch
         # Runs even if one source failed, so the other files are kept.
         # The job still shows as failed, and GitHub sends an email.
         if: ${{ !cancelled() }}
-        working-directory: data-branch
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Nothing new to save"
-            exit 0
-          fi
-          git commit -m "data: daily collection $(TZ=Asia/Dhaka date +%F)"
-          git push
+          bash .github/save_data.sh "data: daily collection $(TZ=Asia/Dhaka date +%F)"

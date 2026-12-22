@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,8 +39,6 @@ def now() -> pd.Timestamp:
 
 @pytest.fixture
 def app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> AppTest:
-    import streamlit as st
-
     st.cache_data.clear()
     monkeypatch.setenv("OPENWINDOW_DATA", str(tmp_path))
     return AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=30)
@@ -87,6 +86,20 @@ def test_missing_history_is_explained(app: AppTest) -> None:
     app.switch_page("app_pages/history.py").run()
     assert not app.exception
     assert "not online yet" in app.info[0].value
+
+
+def test_live_check_waits_for_enough_days(app: AppTest, tmp_path: Path, now) -> None:
+    write_data(tmp_path, now, now)
+    row = {"lead_day": 1, "ours": 41.5, "cams": 99.5, "usual": 60.5, "hours": 170}
+    live = {"since": "2026-12-22", "until": "2026-12-29", "by_lead_day": [row]}
+    for days, shown in ((3, False), (8, True)):
+        st.cache_data.clear()
+        (tmp_path / "latest/accuracy.json").write_text(json.dumps(live | {"days": days}))
+        app.run()
+        app.switch_page("app_pages/about.py").run()
+        assert not app.exception
+        assert any("99.5" in str(table.value) for table in app.table) == shown
+        assert bool(app.info) != shown
 
 
 def test_language_from_the_link(app: AppTest, tmp_path: Path, now) -> None:

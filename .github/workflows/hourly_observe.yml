@@ -1,0 +1,38 @@
+name: Hourly measurements
+
+on:
+  schedule:
+    - cron: "17 * * * *" # GitHub may start it late or skip an hour; that is fine
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to push to the data branch
+
+concurrency:
+  group: hourly-observe
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data-branch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Read the sensors in Dhaka
+        run: python -m openwindow.track observe --out data-branch
+      - name: Save to the data branch
+        run: |
+          bash .github/save_data.sh "data: measurements $(TZ=Asia/Dhaka date '+%F %H:%M')"

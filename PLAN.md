@@ -104,8 +104,8 @@ phase: update `PROGRESS.md`, commit, push, and stop until I say OK.
 - [x] Deploy free (Streamlit Community Cloud); teach me each step. Tag `v0.1`.
 
 ## Phase 8 — Automation and live evaluation
-- [ ] The daily job: collect → clean → forecast → save → the app updates.
-- [ ] Track our forecast accuracy on new real data, next to CAMS, and show
+- [x] The daily job: collect → clean → forecast → save → the app updates.
+- [x] Track our forecast accuracy on new real data, next to CAMS, and show
       it on the About page.
 - [ ] Optional: a daily Telegram message with the forecast and advice.
 

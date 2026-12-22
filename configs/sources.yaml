@@ -69,3 +69,19 @@ openaq:
   base_url: "https://api.openaq.org/v3"
   radius_m: 25000
   api_key_env: OPENAQ_API_KEY
+
+# Low-cost sensors of Jahangirnagar University on the open AirGradient map.
+# Only the current reading is public, so an hourly job saves the city median.
+airgradient:
+  url: "https://api.airgradient.com/public/api/v1/world/locations/measures/current"
+  latitude: [23.68, 23.90]       # Dhaka city, without Savar
+  longitude: [90.32, 90.50]
+  outdoor_model: "O-"            # model names of outdoor sensors start like this
+  max_age_minutes: 60
+  max_raw: 1000                  # ug/m3; higher readings are treated as faults
+  min_sensors: 5
+
+# Live check of the app's forecast (track.py)
+tracking:
+  lead_days: 3
+  min_days: 7                    # the app shows no error numbers before this
