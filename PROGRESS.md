@@ -337,3 +337,9 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Supervisor, authors and venue. Read the related papers in full.
 - [ ] Jahangirnagar University, Bangla check, health professional.
 - [ ] Live check after 7 days; how many hours the hourly job misses.
+
+## 2026-12-23 — Paper: Data section started
+
+- `paper/guide_data_section.md`: plan for six paragraphs, checked facts, one example. Fardin writes the text.
+- Found while checking: Dhaka lies almost exactly between two CAMS grid points. We use the nearest (north). Added to the limits.
+- [ ] Paragraph 1 (the monitor and the record).

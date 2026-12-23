@@ -68,7 +68,8 @@ without a proper search in Scopus or Google Scholar.
 
 **Cleaning.** 79,458 hours, 5.2 % missing. Only 222 values removed (0.3 %). Two clock errors repaired:
 all of 2021 one hour late, and a new label meaning from 1 March 2024. Sensor failure in Aug to Oct 2018.
-Details: [`cleaning_report.md`](../docs/cleaning_report.md).
+Details: [`cleaning_report.md`](../docs/cleaning_report.md). Writing guide:
+[`guide_data_section.md`](guide_data_section.md).
 
 ## 4. Methods
 
@@ -127,7 +128,8 @@ A study that uses observed weather looks better on paper, but its model would be
 
 1. One monitor. It is not all of Dhaka.
 2. The CAMS rows were scored a second time after the final test. The rule was fixed first and our model did not
-   change, but the paper must say so. CAMS is one grid point (about 45 km), compared with one monitor.
+   change, but the paper must say so. CAMS is one grid point (about 45 km), compared with one monitor. The point is
+   about 21 km north of the city centre; the next one is about 23 km south and was 7 % higher in January 2024.
 3. Weather forecasts before 2024 are simulated.
 4. We saw the test period in data exploration and cleaning. No model choice used it.
 5. The test has only one post-monsoon season.
