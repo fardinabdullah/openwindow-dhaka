@@ -108,10 +108,12 @@ it is 20 % and 18 %. Report both. A study that uses such an archive can make CAM
 
 **5.2 By season** (Figure 4, [Table 3](tables/table3_test_by_season.md)). 16 to 24 % better than corrected
 CAMS in winter, pre-monsoon and monsoon at 24 to 72 h. After the monsoon: 10 % at 24 h (2 to 17 %), 10 % at
-48 h (−5 to 22 %) and 11 % at 72 h (−2 to 27 %). The last two include zero, and the test has only one such season.
+48 h (−4 to 22 %) and 11 % at 72 h (−2 to 27 %). The last two include zero, and the test has only one such season.
 
 **5.3 Range, categories, peaks.** The 80 % range held 79 to 82 % of the hours (74 to 76 % after the
 monsoon). Right AQI category at 24 h: 57 %. Above 225 µg/m³ the 24 h forecast is about 100 too low.
+Corrected CAMS finds more of the hours above 125.4 µg/m³ (86 % against 79 %), but with more false warnings (25 % against
+14 %). Say so.
 
 **5.4 Leakage experiment** (validation years 2021 to 2023, `python -m openwindow.leakage`), MAE:
 

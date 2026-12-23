@@ -352,7 +352,8 @@ One short entry per phase: date, what was done, key results, open questions.
 - Source found for the instrument (BAM-1020): Razib et al. 2020.
 - [ ] Fardin reads and corrects portion 1.
 - [x] Portion 2 Methods.
-- [ ] Portion 3 Results, 4 Introduction, 5 Discussion and Conclusions, then the abstract.
+- [x] Portion 3 Results.
+- [ ] Portion 4 Introduction, 5 Discussion and Conclusions, then the abstract.
 
 ## 2026-12-23 — Paper: Methods written, leakage experiment repeatable
 
@@ -361,3 +362,10 @@ One short entry per phase: date, what was done, key results, open questions.
 - Average error at 24 h: observed weather in both 28.4 (not possible in practice), ours 29.7, no weather 30.8, trained on observed weather but used with forecasts 34.8. Same order as before.
 - New small limit: the exact Eid date is not known days in advance.
 - [ ] Fardin reads and corrects the Methods.
+
+## 2026-12-23 — Paper: Results written
+
+- Results in the Word file: about 950 words, Tables 3 to 6, Figures 2 to 4. Numbers were filled in by a script from the unrounded results, not typed.
+- New finding to report honestly: corrected CAMS finds more "very unhealthy" hours (86 % against 79 %), but 25 % of its warnings are false (ours 14 %).
+- Almost all of our low bias comes from the 1,215 hours above 225 µg/m³.
+- [ ] Fardin reads and corrects the Results.
