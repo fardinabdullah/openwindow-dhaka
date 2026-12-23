@@ -391,7 +391,7 @@ One short entry per phase: date, what was done, key results, open questions.
 
 ## 2026-12-23 — Paper: Abstract written, first full draft complete
 
-- Abstract: 243 words (the journal allows 150 to 250). Every number in it is also in the Results.
+- Abstract: 240 words (the journal allows 150 to 250). Every number in it is also in the Results.
 - All six portions are now written. This is a draft, not a finished paper.
 - [ ] Fill the yellow places: authors, department, e-mail, ORCID, acknowledgments, declarations.
 - [ ] Confirm the sentence about AI use (Section 3.9) and correct it if it is not true.
