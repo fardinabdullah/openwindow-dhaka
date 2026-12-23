@@ -1,6 +1,18 @@
 {
- "days": 0,
- "since": null,
- "until": null,
- "by_lead_day": []
+ "days": 2,
+ "since": "2026-12-22",
+ "until": "2026-12-23",
+ "by_lead_day": [
+  {
+   "lead_day": 1,
+   "hours": 4,
+   "days": 2,
+   "ours": 55.5,
+   "cams": 91.4,
+   "usual": 41.1,
+   "bias": 55.5,
+   "in_range": 0.75,
+   "same_category": 0.5
+  }
+ ]
 }
