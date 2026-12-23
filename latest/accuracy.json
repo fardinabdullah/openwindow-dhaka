@@ -5,14 +5,25 @@
  "by_lead_day": [
   {
    "lead_day": 1,
-   "hours": 4,
+   "hours": 5,
    "days": 2,
-   "ours": 55.5,
-   "cams": 91.4,
-   "usual": 41.1,
-   "bias": 55.5,
-   "in_range": 0.75,
-   "same_category": 0.5
+   "ours": 48.3,
+   "cams": 89.8,
+   "usual": 41.4,
+   "bias": 40.5,
+   "in_range": 0.8,
+   "same_category": 0.4
+  },
+  {
+   "lead_day": 2,
+   "hours": 1,
+   "days": 1,
+   "ours": 19.2,
+   "cams": 57.9,
+   "usual": 42.8,
+   "bias": 19.2,
+   "in_range": 1.0,
+   "same_category": 1.0
   }
  ]
 }
