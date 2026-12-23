@@ -39,13 +39,16 @@ Average error in µg/m³ (lower is better):
 | Same as now | 19.3 | 42.3 | 50.9 |
 | Usual level for the month and hour | 37.6 | 37.6 | 37.6 |
 | Linear regression | 18.7 | 35.0 | 38.9 |
-| CAMS, the global forecast | 59.2 | 58.9 | 58.6 |
-| CAMS, corrected with recent errors | 37.8 | 37.7 | 38.6 |
+| CAMS, the global forecast | 61.4 | 63.2 | 64.4 |
+| CAMS, corrected with recent errors | 38.3 | 40.5 | 42.2 |
 | **Our model** | **17.5** | **32.2** | **34.5** |
+
+The CAMS rows use its real forecasts, as they were known 1, 24 and 72 hours before.
 
 **Where it fails:**
 - Sudden peaks. Above 225 µg/m³, the 24-hour forecast is about 100 µg/m³ too low.
-- After the monsoon (October and November), it is not clearly better than corrected CAMS from 24 hours on.
+- After the monsoon (October and November), it is only a little better than corrected CAMS at
+  24 hours, and not clearly better at 48 and 72 hours.
 
 **The app uses a different model.** The embassy monitor stopped in March 2025, and the tested model needs
 its live readings. So the app shows an *estimate* from the CAMS and weather forecasts. In a check on 2023
@@ -102,8 +105,6 @@ The final test is locked, so that nobody tunes the model on it by accident.
 
 - One value for all of Dhaka. Your street can be better or worse.
 - The live sensors are low-cost and were never compared with the embassy monitor.
-- Our past CAMS data keeps only the newest forecast for each hour. A stricter comparison is
-  [in progress](src/openwindow/cams.py).
 - AQI categories are made for 24-hour means. We apply them to single hours.
 
 ## Data sources and credits
@@ -112,7 +113,8 @@ The final test is locked, so that nobody tunes the model on it by accident.
 - **Live PM2.5:** sensors of the Department of Public Health and Informatics, Jahangirnagar University, on
   the [AirGradient](https://www.airgradient.com/) map, with the US EPA correction.
 - **Weather:** [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), with ECMWF and NOAA models and ERA5.
-- **Global air quality forecast:** Copernicus Atmosphere Monitoring Service (CAMS), through Open-Meteo.
+- **Global air quality forecast:** Copernicus Atmosphere Monitoring Service (CAMS), through Open-Meteo
+  and the Atmosphere Data Store. Contains modified Copernicus Atmosphere Monitoring Service information.
   Neither the European Commission nor ECMWF is responsible for our use of this information.
 
 Details and terms: [data sources](docs/data_sources.md).

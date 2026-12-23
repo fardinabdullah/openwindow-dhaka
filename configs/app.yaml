@@ -13,12 +13,12 @@ aqi_colors:                       # official EPA colours: background, text
   Very unhealthy: ["#8f3f97", "#ffffff"]
   Hazardous: ["#7e0023", "#ffffff"]
 
-# Final test, docs/results/test_by_horizon.csv: mean absolute error, ug/m3
+# Final test, docs/results/test_real_cams_by_horizon.csv: mean absolute error, ug/m3
 accuracy:
   - {method: {en: Our model, bn: আমাদের মডেল}, h1: 17.5, h24: 32.2, h72: 34.5}
   - {method: {en: Same as now, bn: এখনকার মতোই থাকবে}, h1: 19.3, h24: 42.3, h72: 50.9}
-  - {method: {en: "CAMS, corrected", bn: "CAMS, সংশোধিত"}, h1: 37.8, h24: 37.7, h72: 38.6}
-  - {method: {en: "CAMS, original", bn: "CAMS, মূল"}, h1: 59.2, h24: 58.9, h72: 58.6}
+  - {method: {en: "CAMS, corrected", bn: "CAMS, সংশোধিত"}, h1: 38.3, h24: 40.5, h72: 42.2}
+  - {method: {en: "CAMS, original", bn: "CAMS, মূল"}, h1: 61.4, h24: 63.2, h72: 64.4}
 
 days: {en: [Mon, Tue, Wed, Thu, Fri, Sat, Sun], bn: [সোম, মঙ্গল, বুধ, বৃহঃ, শুক্র, শনি, রবি]}
 months: {en: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec],

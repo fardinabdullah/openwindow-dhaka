@@ -5,6 +5,10 @@
 The final test was run once. This module reads its saved tables in
 ``docs/results`` and never opens the test predictions again. Figures are saved
 as PNG and PDF in ``paper/figures``, tables as Markdown in ``paper/tables``.
+
+CAMS is scored with its real past forecasts (``test_real_cams_*.csv``, see
+``cams.py``). The first scores, with the newest forecast for each hour, stay in
+``test_by_horizon.csv``. All other methods are the same in both.
 """
 
 from __future__ import annotations
@@ -119,7 +123,7 @@ def test_error(table: pd.DataFrame) -> Figure:
         weight = "bold" if "ours" in name else "normal"
         ax.text(x[-1] + 0.24, y, name, va="center", color=INK, weight=weight)
     ax.set_xticks(x, [f"{h}" for h in mae.index])
-    ax.set(xlabel="Hours ahead", ylabel=f"Mean absolute error ({UNIT})", ylim=(0, 65))
+    ax.set(xlabel="Hours ahead", ylabel=f"Mean absolute error ({UNIT})", ylim=(0, 70))
     ax.grid(axis="y")
     return fig
 
@@ -193,11 +197,19 @@ def table_seasons(table: pd.DataFrame, horizon: int = 24) -> str:
     return "\n".join(lines) + "\n"
 
 
+def load_intervals() -> pd.DataFrame:
+    """Error removed against each reference, with the real past CAMS forecasts."""
+    first = pd.read_csv(RESULTS / "test_skill_intervals.csv")
+    cams = pd.read_csv(RESULTS / "test_real_cams_intervals.csv").query("season == 'All'")
+    others = first[~first["reference"].isin(cams["reference"])]
+    return pd.concat([others, cams[first.columns]], ignore_index=True)
+
+
 def main() -> None:
     """Make every figure and table."""
-    by_horizon = pd.read_csv(RESULTS / "test_by_horizon.csv")
-    by_season = pd.read_csv(RESULTS / "test_by_season.csv")
-    intervals = pd.read_csv(RESULTS / "test_skill_intervals.csv")
+    by_horizon = pd.read_csv(RESULTS / "test_real_cams_by_horizon.csv")
+    by_season = pd.read_csv(RESULTS / "test_real_cams_by_season.csv")
+    intervals = load_intervals()
     pm, _ = load_series()
     (PAPER / "figures").mkdir(parents=True, exist_ok=True)
     (PAPER / "tables").mkdir(parents=True, exist_ok=True)

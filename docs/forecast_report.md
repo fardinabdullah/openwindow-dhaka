@@ -2,14 +2,16 @@
 
 **Status: finished.** All choices were made on the validation years (2021 to 2023). The final test
 (January 2024 to March 2025) was then run **once**, on 2026-12-22, with the code of commit `6f81449`.
+On 2026-12-23 only the CAMS
+rows were scored again, with its real past forecasts ([why](#real-past-cams-forecasts)).
 Full tables: [`results/`](results/). Charts: `notebooks/04_models.ipynb`.
 
 ## Short answer
 
 **Yes.** On unseen data, our local model has a smaller average error than the simple guesses, linear
 regression and the CAMS forecast at all five horizons. There are two limits: it **misses sudden
-pollution peaks**, and in October and November it is **not clearly better than corrected CAMS** from
-24 hours on.
+pollution peaks**, and in October and November it is **not clearly better than corrected CAMS** at
+48 and 72 hours.
 
 ## Final test: January 2024 to March 2025
 
@@ -22,13 +24,12 @@ How much of the error the model removes, with 95 % intervals (weeks resampled):
 | Same as now | 9 % (7–11) | 39 % (35–42) | 24 % (21–26) | 30 % (26–33) | 32 % (29–35) |
 | Usual level for the month and hour | 53 % (51–56) | 21 % (17–25) | 14 % (10–19) | 9 % (5–14) | 8 % (5–12) |
 | Linear regression | 6 % (5–7) | 9 % (7–12) | 8 % (4–12) | 9 % (5–13) | 11 % (6–17) |
-| CAMS, corrected | 54 % (50–57) | 21 % (17–26) | 15 % (8–21) | 11 % (5–17) | 11 % (4–17) |
-| CAMS, original | 70 % (67–73) | 50 % (45–54) | 45 % (40–50) | 42 % (36–47) | 41 % (35–47) |
+| CAMS, corrected | 54 % (51–58) | 24 % (18–29) | 20 % (14–27) | 18 % (12–23) | 18 % (13–24) |
+| CAMS, original | 71 % (68–74) | 52 % (47–56) | 49 % (44–54) | 47 % (42–51) | 46 % (41–51) |
 
-- **By season:** compared with corrected CAMS, the model removes 13 to 17 % of the error in winter,
-  pre-monsoon and monsoon at 24 to 72 hours. After the monsoon there is no clear winner: 2 % better at
-  24 h, 8 % and 10 % *worse* at 48 and 72 h. These intervals are wide and include zero, and the test
-  has only one such season (2024).
+- **By season:** compared with corrected CAMS, the model removes 16 to 24 % of the error in winter,
+  pre-monsoon and monsoon at 24 to 72 hours. After the monsoon it removes only 10 to 11 %. The interval is
+  2 to 17 % at 24 h, but at 48 and 72 h it includes zero. The test has only one such season (2024).
 - **Range:** the 80 % range held 79 to 82 % of the hours. After the monsoon only 74 to 76 %.
 - **Category:** the right AQI category was found 57 % of the time at 24 hours.
 - **Peaks:** above 225 µg/m³, the 24-hour forecast was about 100 µg/m³ too low on average. It said
@@ -39,6 +40,31 @@ How much of the error the model removes, with 95 % intervals (weeks resampled):
 ![Final test: error removed, by season](figures/05_test_skill_by_season.png)
 
 The results are close to the validation results below, so there is no sign that we tuned too much.
+
+## Real past CAMS forecasts
+
+Our first CAMS data kept only the newest forecast for each hour. So a "72-hour" CAMS forecast in our table
+was really only a few hours old. We downloaded every CAMS run from the Copernicus Atmosphere Data Store and
+scored CAMS again. The rule was written down **before** we saw the data: take the newest run that was at
+least 10 hours old, at the grid point nearest to Dhaka, with the same 28-day correction. Our model was not
+trained again and its forecasts did not change.
+
+Average error in the final test (µg/m³):
+
+| | 1 h | 6 h | 24 h | 48 h | 72 h |
+|---|---|---|---|---|---|
+| CAMS, original: first test | 59.2 | 59.1 | 58.9 | 58.7 | 58.6 |
+| CAMS, original: **real forecasts** | 61.4 | 62.0 | 63.2 | 63.9 | 64.4 |
+| CAMS, corrected: first test | 37.8 | 37.8 | 37.7 | 38.2 | 38.6 |
+| CAMS, corrected: **real forecasts** | 38.3 | 38.8 | 40.5 | 41.5 | 42.2 |
+| Our model (the same in both) | 17.5 | 29.7 | 32.2 | 34.1 | 34.5 |
+
+- The first test was too kind to CAMS, as we expected. Against corrected CAMS our advantage at 24 hours goes
+  from 15 % to 20 %, and at 72 hours from 11 % to 18 %.
+- At every horizon, corrected CAMS has a larger average error than the usual level for the month and hour (37.6).
+- On the validation period (August 2022 to December 2023) the advantage over corrected CAMS is 20 % at 24 hours
+  and 16 % at 72 hours. There, corrected CAMS has a slightly *smaller* error than before at 1 to 24 hours.
+  The hours are not exactly the same, because the new data starts one month earlier.
 
 ## Validation: 2021 to 2023
 
@@ -52,7 +78,7 @@ How much of the error the model removes, with 95 % intervals (weeks resampled):
 | Usual level for the month and hour | 55 % (53–57) | 26 % (24–29) | 19 % (16–21) | 11 % (8–14) | 11 % (7–14) |
 | CAMS, corrected | 57 % (52–62) | 28 % (21–35) | 21 % (13–28) | 15 % (6–23) | 14 % (5–21) |
 
-The chart and the CAMS row use August 2022 to December 2023, because our CAMS data starts
+The chart and the CAMS row use our first CAMS data, for August 2022 to December 2023, because our CAMS data starts
 then. The other rows use all three years.
 
 ## How it works
@@ -123,9 +149,8 @@ They describe the model, not the causes of pollution.
 ## Limits
 
 - **One monitor.** It does not represent all of Dhaka.
-- **CAMS is not tested at fixed lead times.** Our CAMS archive holds the newest forecast for each hour.
-  This makes CAMS look *better* than a real 24 to 72-hour forecast, so the comparison is careful, not
-  unfair to CAMS. True past forecasts need a free Copernicus account.
+- **CAMS was scored twice.** The second time was after the final test, with a rule fixed in advance. Both
+  results are above.
 - **Before 2024 the weather forecasts are simulated.** The final test used real ones.
 - **What we already saw of the test period:** Phase 1 compared CAMS with PM2.5 up to March 2025, and
   the cleaning rules were set on the full record. No model or setting was chosen with it.
@@ -135,4 +160,4 @@ They describe the model, not the causes of pollution.
 ## Sources
 
 U.S. Department of State / AirNow (PM2.5); Open-Meteo.com (CC BY 4.0); ECMWF ERA5; NOAA GFS;
-CAMS / Copernicus. AQI categories: US EPA (2024).
+CAMS / Copernicus, through Open-Meteo and the Atmosphere Data Store. AQI categories: US EPA (2024).

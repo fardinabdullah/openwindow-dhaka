@@ -15,7 +15,7 @@ I will clean, analyse and forecast your time series data in Python
 > **Example: OpenWindow Dhaka.** I cleaned nine years of hourly air pollution data (79,458 hours). I found
 > a hidden problem: about 17,700 hours had a time label that was one hour out of step. I repaired it, removed
 > only 0.3 % of the values and logged every step. Then I built a forecast model and tested it on 15 unseen
-> months. Its average error was 45 % lower than the global CAMS forecast at 24 hours. The live app updates by
+> months. Its average error was 49 % lower than the global CAMS forecast at 24 hours. The live app updates by
 > itself.
 >
 > **You get:** a clean file (CSV or Excel), a short report of every change, charts, and the Python code.
@@ -34,5 +34,5 @@ I will clean, analyse and forecast your time series data in Python
 ## If a client asks
 
 - **"Is your forecast always right?"** No. It misses sudden peaks, and the report says so.
-- **"45 % better than what?"** Than the original CAMS forecast. Against a corrected CAMS it is 15 % better.
+- **"49 % better than what?"** Than the original CAMS forecast. Against a corrected CAMS it is 20 % better.
 - **"Is the live app the tested model?"** No. The monitor stopped in 2025, so the app uses a simpler estimate.

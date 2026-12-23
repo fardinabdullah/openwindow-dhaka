@@ -2,6 +2,7 @@
 
 **Status:** plan with real numbers, not a finished text. Every number comes from the saved tables in
 [`docs/results/`](../docs/results/). The final test was run once (2026-12-22) and is not run again.
+On 2026-12-23 only the CAMS rows were scored again, with real past forecasts and a rule fixed in advance.
 
 **Working title:** *Can a small local model beat the global CAMS forecast? Hourly PM2.5 forecasts for
 Dhaka, 1 to 72 hours ahead*
@@ -14,10 +15,10 @@ Dhaka, 1 to 72 hours ahead*
    model for 1, 6, 24, 48 and 72 hours ahead.
 3. On 15 unseen months it has a lower mean absolute error (MAE) than persistence, climatology, linear
    regression, raw CAMS and corrected CAMS at every horizon.
-4. Against corrected CAMS it removes 15 % of the error at 24 h (95 % interval 8 to 21 %) and 11 % at
-   72 h (4 to 17 %).
+4. Against corrected CAMS it removes 20 % of the error at 24 h (95 % interval 14 to 27 %) and 18 % at
+   72 h (13 to 24 %).
 5. It has two clear weaknesses: extreme peaks are far too low, and after the monsoon it is not clearly
-   better than corrected CAMS from 24 h on.
+   better than corrected CAMS at 48 and 72 h.
 
 ## 1. Introduction
 
@@ -63,7 +64,7 @@ without a proper search in Scopus or Google Scholar.
 | Hourly PM2.5, Mar 2016 to Mar 2025 | Target and past values | U.S. Department of State / AirNow |
 | ERA5 weather | Past weather | ECMWF, through Open-Meteo |
 | Archived weather forecasts (from 2024) | Input in the final test | Weather models, through Open-Meteo |
-| CAMS global PM2.5 (from Aug 2022) | Reference forecast | Copernicus, through Open-Meteo |
+| CAMS global PM2.5, every run at 00 and 12 UTC, 0 to 95 h ahead (from Jul 2022) | Reference forecast | Copernicus Atmosphere Data Store |
 
 **Cleaning.** 79,458 hours, 5.2 % missing. Only 222 values removed (0.3 %). Two clock errors repaired:
 all of 2021 one hour late, and a new label meaning from 1 March 2024. Sensor failure in Aug to Oct 2018.
@@ -77,6 +78,9 @@ Details: [`cleaning_report.md`](../docs/cleaning_report.md).
 - **Inputs:** past PM2.5, calendar (with Eid), weather forecast.
 - **Baselines:** persistence; same hour on the last day and week; climatology (month and hour); linear
   regression; raw CAMS; CAMS corrected with its own error over the last 28 days.
+- **CAMS as it was really known:** for a forecast made at time t we take the newest run at least 10 hours old
+  (ECMWF guarantees each run after 10 hours), at the grid point nearest to Dhaka. So the run is 10 to 21 hours
+  old. We fixed this rule before downloading the data.
 - **Weather without leakage:** real past forecasts of wind and rain start in January 2024. For earlier
   years we add real forecast errors to ERA5 weather.
 - **Scores:** MAE (main), RMSE, bias, right AQI category, share of hours inside the 80 % range. 95 %
@@ -90,16 +94,20 @@ Details: [`cleaning_report.md`](../docs/cleaning_report.md).
 |---|---|---|---|
 | Persistence | 19.3 | 42.3 | 50.9 |
 | Climatology | 37.6 | 37.6 | 37.6 |
-| CAMS, raw | 59.2 | 58.9 | 58.6 |
-| CAMS, corrected | 37.8 | 37.7 | 38.6 |
+| CAMS, raw | 61.4 | 63.2 | 64.4 |
+| CAMS, corrected | 38.3 | 40.5 | 42.2 |
 | **LightGBM (ours)** | **17.5** | **32.2** | **34.5** |
 
-At 1 h the model without weather is slightly better (17.3). Say so. Corrected CAMS is no better than
-climatology on MAE: this is a result by itself.
+At 1 h the model without weather is slightly better (17.3). Say so. Corrected CAMS is worse than
+climatology on MAE at every horizon: this is a result by itself.
 
-**5.2 By season** (Figure 4, [Table 3](tables/table3_test_by_season.md)). 13 to 17 % better than corrected
-CAMS in winter, pre-monsoon and monsoon at 24 to 72 h. After the monsoon: +2 % at 24 h, −8 % at 48 h,
-−10 % at 72 h. Those intervals include zero, and the test has only one such season.
+**The CAMS archive matters.** Our first score used an archive that keeps only the newest forecast for each hour.
+It gave corrected CAMS 37.7 at 24 h and 38.6 at 72 h, and our advantage was 15 % and 11 %. With real lead times
+it is 20 % and 18 %. Report both. A study that uses such an archive can make CAMS look better than it is.
+
+**5.2 By season** (Figure 4, [Table 3](tables/table3_test_by_season.md)). 16 to 24 % better than corrected
+CAMS in winter, pre-monsoon and monsoon at 24 to 72 h. After the monsoon: 10 % at 24 h (2 to 17 %), 10 % at
+48 h (−5 to 22 %) and 11 % at 72 h (−2 to 27 %). The last two include zero, and the test has only one such season.
 
 **5.3 Range, categories, peaks.** The 80 % range held 79 to 82 % of the hours (74 to 76 % after the
 monsoon). Right AQI category at 24 h: 57 %. Above 225 µg/m³ the 24 h forecast is about 100 too low.
@@ -118,8 +126,8 @@ A study that uses observed weather looks better on paper, but its model would be
 ## 6. Limitations
 
 1. One monitor. It is not all of Dhaka.
-2. Our CAMS archive keeps the newest forecast for each hour, not a fixed lead time. This probably
-   favours CAMS, but the 24, 48 and 72 h comparison is **not exact**.
+2. The CAMS rows were scored a second time after the final test. The rule was fixed first and our model did not
+   change, but the paper must say so. CAMS is one grid point (about 45 km), compared with one monitor.
 3. Weather forecasts before 2024 are simulated.
 4. We saw the test period in data exploration and cleaning. No model choice used it.
 5. The test has only one post-monsoon season.
@@ -130,13 +138,12 @@ A study that uses observed weather looks better on paper, but its model would be
 
 ## 7. Conclusion
 
-Yes for average error at all five horizons; not shown for the post-monsoon season beyond 6 h; no for peaks.
+Yes for average error at all five horizons; not shown against corrected CAMS for the post-monsoon season at 48 and 72 h; no for peaks.
 
 ## Before we submit
 
-- [ ] **Real past CAMS forecasts** at 24, 48 and 72 h (free Copernicus ADS account). This removes
-      limitation 2, the first thing a reviewer will ask. The model stays frozen; only the CAMS rows are
-      scored again, and the paper says so.
+- [x] **Real past CAMS forecasts** at 24, 48 and 72 h (done 2026-12-23). The model stayed frozen; only the CAMS
+      rows were scored again.
 - [ ] Read references 1 to 8 yourself, in full, and do a proper literature search.
 - [ ] Show this outline to a supervisor. Agree on the authors and the venue.
 - [ ] Do not use the university sensor data in the paper without permission.
@@ -157,9 +164,8 @@ Checked on the official pages on 2026-12-22. Dates and fees change, so check aga
 | [ICDRET 2027](https://icdret.uiu.ac.bd/), Dhaka, 26 to 28 June 2027 | Weak: renewable energy | Deadline 1 Mar 2027, up to 6 pages, IEEE format |
 | [ICEEICT 2027](https://iceeict.mist.ac.bd/), Dhaka | Closed | Deadline was 10 Nov 2026 |
 
-**Suggestion:** get the real CAMS forecasts first, then send a full paper to *Air Quality, Atmosphere &
-Health* or *Environmental Data Science*. IDAA is possible, but nine days is short for a first paper, and
-limitation 2 would still be open. The same paper cannot be sent to two places at once.
+**Suggestion:** send a full paper to *Air Quality, Atmosphere & Health* or *Environmental Data Science*.
+IDAA is possible, but about a week is short for a first paper. The same paper cannot be sent to two places at once.
 
 ## Figures and tables
 

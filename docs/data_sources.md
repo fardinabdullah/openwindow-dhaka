@@ -15,7 +15,7 @@ Checked on 2026-12-18 (Phase 1). Test downloads and plots are in
 | **Open-Meteo historical forecast / previous runs** | Same weather variables, *as forecast* | ~2021 → now | Hourly | No key | Same as above | Useful to train with *real forecasts* as features (no leakage). Checked in Phase 2 (GFS): 1–3 day-old temperature forecasts exist from 2021, but **humidity, rain, wind and pressure only from early 2024**, and BLH never |
 | **Open-Meteo forecast API** | Weather forecast, 7+ days | Now | Hourly | No key | Same as above | — |
 | **CAMS global via Open-Meteo air-quality API** | PM2.5, PM10, US AQI, dust… | Archive **2022-08-05** → now; forecast 5 days | Hourly (3-hourly model), 0.4° (~45 km) | No key | Credit "CAMS / Copernicus" + Open-Meteo | **Strong low bias**: −55 µg/m³ on average vs embassy, −128 in January (corr 0.70, 23,048 shared hours). Archive is the *latest* forecast for each hour, not fixed lead times |
-| **CAMS via Copernicus ADS** (`cams-global-atmospheric-composition-forecasts`) | PM2.5 and more, every run | 2015 → now | 1-hourly, 0.4° | Free ECMWF account + key | CAMS licence (free, attribution) | **Not tested yet: needs your account.** The only source of true *past* CAMS forecasts at 24/48/72 h lead |
+| **CAMS via Copernicus ADS** (`cams-global-atmospheric-composition-forecasts`) | PM2.5 and more, every run | 2015 → now | 1-hourly, 0.4° | Free ECMWF account + key | CAMS licence (free, attribution) | **Works** (2026-12-23): 33 monthly files, July 2022 to March 2025, every run complete, about 6 MB. The only source of true *past* CAMS forecasts at 24/48/72 h lead |
 | **NASA POWER** (backup weather) | T2M, RH2M, … | 2001 → now | Hourly, 0.5° | No key | Public, attribution | Works. Coarser than ERA5; keep as backup only |
 
 ## Big finding 1: the US Embassy feed stopped
@@ -55,7 +55,8 @@ month and hour, learned on training data only). Otherwise the result will look
   forecast, not a 24/48/72 h one.
 - **Copernicus ADS:** the full forecast archive since 2015 (00 and 12 UTC
   runs). This gives true lead times for the overlap with the embassy data
-  (2016–2025). It needs a free account.
+  (2016–2025). It needs a free account. Done on 2026-12-23 for July 2022 to
+  March 2025: see `src/openwindow/cams.py` and `docs/forecast_report.md`.
 - **Our own archive:** from Phase 2, the daily job saves each day's CAMS
   forecast. This is needed for live evaluation from now on, whatever we decide
   about ADS.

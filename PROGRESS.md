@@ -280,12 +280,12 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Read the related papers in full. So far mostly abstracts.
 - [ ] Supervisor, authors and venue.
 
-## 2026-12-22 — After Phase 9: real past CAMS forecasts (in progress)
+## 2026-12-22 — After Phase 9: real past CAMS forecasts (plan)
 
 - New `src/openwindow/cams.py`: downloads every CAMS run (July 2022 to March 2025) from the Copernicus Atmosphere Data Store.
 - **Rule, fixed before seeing the data:** for a forecast made at time t, CAMS is the newest run at least 10 hours old at t (ECMWF guarantees each run after 10 hours), at the grid point nearest to Dhaka. The 28-day correction stays the same.
 - Our model is not trained again and its test forecasts do not change. Only the two CAMS columns are scored again, on the hours where every method has a value. The result will be reported whatever it is, next to the old one.
-- [ ] Waiting for Fardin's Copernicus key.
+- [x] Waiting for Fardin's Copernicus key (came on 2026-12-23).
 
 ## 2026-12-22 — Phase 10: Polish and release
 
@@ -313,3 +313,27 @@ One short entry per phase: date, what was done, key results, open questions.
 **Open questions**
 - [ ] Does the hourly job start by itself now?
 - [ ] Still waiting: Copernicus key, Jahangirnagar University, Bangla check, supervisor.
+
+## 2026-12-23 — Real past CAMS forecasts: done
+
+**Done**
+- Fardin got the Copernicus key. All 33 months (July 2022 to March 2025) are saved: 2,010 runs, none missing, about 6 MB.
+- CAMS was scored again with the rule fixed on 2026-12-22. Our model was not trained again; its forecasts are the same.
+- A second, separate check of 400 random forecasts found no mistake: no run was used before it was 10 hours old.
+- Paper figures and tables, forecast report, README and the About page now use the real CAMS forecasts. The old scores stay in the report.
+
+**Key results** (final test, average error in µg/m³)
+
+| | 1 h | 24 h | 72 h |
+|---|---|---|---|
+| Our model | 17.5 | 32.2 | 34.5 |
+| CAMS corrected, real forecasts (first test) | 38.3 (37.8) | 40.5 (37.7) | 42.2 (38.6) |
+| CAMS, real forecasts (first test) | 61.4 (59.2) | 63.2 (58.9) | 64.4 (58.6) |
+
+- Against corrected CAMS: 20 % less error at 24 h (14 to 27 %), 18 % at 72 h (13 to 24 %). It was 15 % and 11 %.
+- After the monsoon still not clearly better at 48 and 72 h.
+
+**Open questions**
+- [ ] Supervisor, authors and venue. Read the related papers in full.
+- [ ] Jahangirnagar University, Bangla check, health professional.
+- [ ] Live check after 7 days; how many hours the hourly job misses.

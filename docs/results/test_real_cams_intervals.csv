@@ -1,0 +1,51 @@
+horizon,season,reference,skill,low,high
+1,All,CAMS,71.5,68.3,74.3
+1,Monsoon,CAMS,55.7,52.9,58.3
+1,Post-monsoon,CAMS,62.8,54.7,67.8
+1,Pre-monsoon,CAMS,64.9,60.7,68.6
+1,Winter,CAMS,77.3,74.5,80.2
+1,All,CAMS corrected,54.2,50.7,57.5
+1,Monsoon,CAMS corrected,45.1,34.7,55.3
+1,Post-monsoon,CAMS corrected,50.6,43.1,56.6
+1,Pre-monsoon,CAMS corrected,54.0,50.1,57.7
+1,Winter,CAMS corrected,57.2,52.1,62.0
+6,All,CAMS,52.1,47.5,56.2
+6,Monsoon,CAMS,42.2,37.7,47.2
+6,Post-monsoon,CAMS,36.0,26.8,41.1
+6,Pre-monsoon,CAMS,41.3,33.5,48.9
+6,Winter,CAMS,59.6,54.9,64.2
+6,All,CAMS corrected,23.5,18.1,28.8
+6,Monsoon,CAMS corrected,26.7,16.4,36.4
+6,Post-monsoon,CAMS corrected,17.2,7.2,26.8
+6,Pre-monsoon,CAMS corrected,22.9,13.9,30.7
+6,Winter,CAMS corrected,24.4,14.9,33.2
+24,All,CAMS,49.1,43.9,53.8
+24,Monsoon,CAMS,37.0,31.1,43.2
+24,Post-monsoon,CAMS,29.6,16.5,37.5
+24,Pre-monsoon,CAMS,37.5,27.7,46.6
+24,Winter,CAMS,57.6,52.6,62.8
+24,All,CAMS corrected,20.5,14.2,26.8
+24,Monsoon,CAMS corrected,19.7,4.7,33.3
+24,Post-monsoon,CAMS corrected,9.9,1.9,16.8
+24,Pre-monsoon,CAMS corrected,22.0,11.8,31.5
+24,Winter,CAMS corrected,22.3,10.6,32.6
+48,All,CAMS,46.7,41.5,51.4
+48,Monsoon,CAMS,36.3,30.0,42.5
+48,Post-monsoon,CAMS,24.5,8.3,35.6
+48,Pre-monsoon,CAMS,37.0,26.3,46.0
+48,Winter,CAMS,55.0,49.8,60.2
+48,All,CAMS corrected,17.8,11.8,23.4
+48,Monsoon,CAMS corrected,19.5,7.6,30.6
+48,Post-monsoon,CAMS corrected,9.8,-4.5,22.1
+48,Pre-monsoon,CAMS corrected,23.0,13.3,32.9
+48,Winter,CAMS corrected,16.8,6.1,26.3
+72,All,CAMS,46.5,41.4,51.3
+72,Monsoon,CAMS,37.6,30.0,43.9
+72,Post-monsoon,CAMS,22.2,9.3,33.5
+72,Pre-monsoon,CAMS,37.3,26.2,46.2
+72,Winter,CAMS,54.8,49.5,59.9
+72,All,CAMS corrected,18.4,13.4,23.7
+72,Monsoon,CAMS corrected,24.1,13.8,32.9
+72,Post-monsoon,CAMS corrected,10.9,-1.7,26.8
+72,Pre-monsoon,CAMS corrected,23.6,12.1,33.4
+72,Winter,CAMS corrected,16.1,7.3,23.4

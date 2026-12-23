@@ -25,6 +25,24 @@ def test_intervals_agree_with_the_saved_errors() -> None:
         assert row.low < row.skill < row.high
 
 
+def test_real_cams_changes_only_the_cams_rows() -> None:
+    """Our model was not trained or scored differently: only CAMS was replaced."""
+    keys = ["horizon", "method"]
+    old = pd.read_csv(paper.RESULTS / "test_by_horizon.csv").set_index(keys)
+    new = pd.read_csv(paper.RESULTS / "test_real_cams_by_horizon.csv").set_index(keys)
+    same = ["hours", "MAE", "RMSE", "bias"]
+    ours = ~old.index.get_level_values("method").str.startswith("CAMS")
+    pd.testing.assert_frame_equal(old.loc[ours, same], new.loc[old.index][ours][same])
+    assert (new.loc[old.index].loc[~ours, "MAE"] > old.loc[~ours, "MAE"]).all()
+
+
+def test_intervals_use_the_real_cams_forecasts() -> None:
+    table = paper.load_intervals()
+    assert len(table) == 25
+    row = table.query("reference == 'CAMS corrected' and horizon == 24").iloc[0]
+    assert (row["skill"], row["low"], row["high"]) == (20.5, 14.2, 26.8)
+
+
 def test_score_table_marks_the_best_method() -> None:
     text = paper.table_scores(pd.read_csv(paper.RESULTS / "test_by_horizon.csv"))
     ours = text.splitlines()[-1]
