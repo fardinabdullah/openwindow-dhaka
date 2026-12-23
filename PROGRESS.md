@@ -353,7 +353,8 @@ One short entry per phase: date, what was done, key results, open questions.
 - [ ] Fardin reads and corrects portion 1.
 - [x] Portion 2 Methods.
 - [x] Portion 3 Results.
-- [ ] Portion 4 Introduction, 5 Discussion and Conclusions, then the abstract.
+- [x] Portion 4 Introduction.
+- [ ] Portion 5 Discussion and Conclusions, then the abstract.
 
 ## 2026-12-23 — Paper: Methods written, leakage experiment repeatable
 
@@ -369,3 +370,11 @@ One short entry per phase: date, what was done, key results, open questions.
 - New finding to report honestly: corrected CAMS finds more "very unhealthy" hours (86 % against 79 %), but 25 % of its warnings are false (ours 14 %).
 - Almost all of our low bias comes from the 1,215 hours above 225 µg/m³.
 - [ ] Fardin reads and corrects the Results.
+
+## 2026-12-23 — Paper: Introduction written
+
+- Introduction in the Word file: about 710 words and 10 new references, now 22 in total.
+- **Found late:** Seo et al. (2025) already make 72-hour PM2.5 forecasts for US embassies with a corrected NASA model. We cite it, and we do not claim to be the first.
+- "We found no published test of CAMS against a Dhaka monitor" is marked yellow until a full search in Scopus or Google Scholar is done.
+- Six papers are cited from their abstract only: Afrin, Tan, Seo, Castillo-Miranda, Akter and Sarwar. Hasan was read in part.
+- [ ] Fardin reads these papers, then corrects the Introduction.

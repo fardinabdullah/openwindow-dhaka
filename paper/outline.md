@@ -46,6 +46,9 @@ Read on 2026-12-22 with an AI assistant: [1], [3], [6] and [8] from the full tex
 | Wu et al. 2020 [6] | Corrects CAMS PM2.5 with a random forest, 3 to 120 h ahead; China and USA | **Random** 80/20 split; only raw CAMS as baseline | We split by time and add simple baselines |
 | Tan et al. 2023 [7] | Tests CAMS PM2.5 forecasts in Malaysia, 2018 to 2020 | R² 0.36 against hourly monitors | Test of CAMS, other region. Abstract only |
 | Garcia Crespi et al. 2026 [8] (preprint) | Daily **PM10** in one Spanish city, 1 to 7 days ahead | XGBoost beats persistence with one fixed split, but at 1 day loses to it with a rolling test | Supports several test years and a persistence baseline |
+| Hasan et al. 2026 [14] | Neural networks on the same embassy record; predict the AQI from NowCast and hourly PM2.5 | 80/20 split; only against other neural networks | We found no forecast horizon in the text and no simple baseline. Partly read |
+| **Seo et al. 2025** [15] | Corrects a NASA global model with data from more than 60 US embassies and consulates, up to 72 h | RMSE and AQI accuracy | **Must read:** check if Dhaka is reported separately. Abstract only |
+| Castillo-Miranda et al. 2025 [16] | CAMS against persistence, Puebla valley, Mexico | Persistence was better in general | Shows why simple baselines matter. Abstract only |
 
 **The gap these papers leave:** daily values, or no simple baselines, or random splits, or weather that is not
 known in advance. None of the four we read in full tests CAMS in Bangladesh.
@@ -53,8 +56,8 @@ known in advance. None of the four we read in full tests CAMS in Bangladesh.
 **Honest note on novelty.** We found student projects on GitHub that are close to ours, for example
 [dhaka-pm25-forecaster](https://github.com/4-22/dhaka-pm25-forecaster): LightGBM, 24 and 48 h, another
 Dhaka monitor, a similar error (32.7 at 24 h). So "LightGBM for Dhaka" is **not** new. We found no
-published test of CAMS against a Dhaka monitor in two searches (the second on 2026-12-22), but both were short
-web searches. Several more student projects forecast PM2.5 in Dhaka, some up to 72 h. Never write "the first study"
+published test of CAMS against a Dhaka monitor in three searches (the last on 2026-12-23, web and OpenAlex; two
+OpenAlex queries failed), but none was a full literature search. Several more student projects forecast PM2.5 in Dhaka, some up to 72 h. Never write "the first study"
 without a proper search in Scopus or Google Scholar.
 
 ## 3. Data (Table 1)
@@ -201,3 +204,11 @@ Make them again with `python -m openwindow.paper`. PNG (300 dpi) and PDF are in 
 11. Hersbach et al. (2020). ERA5. *Q. J. R. Meteorol. Soc.* 146(730), 1999–2049. https://doi.org/10.1002/qj.3803
 12. Ke et al. (2017). LightGBM. *NeurIPS* 30.
 13. Romano, Patterson, Candès (2019). Conformalized quantile regression. https://arxiv.org/abs/1905.03222
+14. Hasan et al. (2026). *Computer Science* 27(1), 43–64. https://doi.org/10.7494/csci.2026.27.1.6073
+15. Seo et al. (2025). *Earth and Space Science* 12(6), e2025EA004210. https://doi.org/10.1029/2025EA004210
+16. Castillo-Miranda et al. (2025). *Atmósfera* 39. https://doi.org/10.20937/atm.53408
+17. Akter et al. (2026). Deaths from PM2.5 in six cities. *Pollution* 12(2), 545–559. https://doi.org/10.22059/poll.2026.406643.3202
+
+**Also read** (found on 2026-12-23, not cited yet): Islam et al. (2023), machine learning for PM2.5 in Dhaka, in our
+target journal, https://doi.org/10.1007/s11869-023-01329-w; Yadav et al. (2025), global and regional forecasts
+tested in Delhi, https://doi.org/10.1029/2025JD043719.
