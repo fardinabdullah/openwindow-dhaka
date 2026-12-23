@@ -354,7 +354,8 @@ One short entry per phase: date, what was done, key results, open questions.
 - [x] Portion 2 Methods.
 - [x] Portion 3 Results.
 - [x] Portion 4 Introduction.
-- [ ] Portion 5 Discussion and Conclusions, then the abstract.
+- [x] Portion 5 Discussion and Conclusions.
+- [ ] Portion 6 Abstract.
 
 ## 2026-12-23 — Paper: Methods written, leakage experiment repeatable
 
@@ -378,3 +379,12 @@ One short entry per phase: date, what was done, key results, open questions.
 - "We found no published test of CAMS against a Dhaka monitor" is marked yellow until a full search in Scopus or Google Scholar is done.
 - Six papers are cited from their abstract only: Afrin, Tan, Seo, Castillo-Miranda, Akter and Sarwar. Hasan was read in part.
 - [ ] Fardin reads these papers, then corrects the Introduction.
+
+## 2026-12-23 — Paper: Discussion and Conclusions written
+
+- Discussion (about 860 words, four parts) and Conclusions (about 180 words) in the Word file. The main text is now about 5,000 words.
+- **Weak post-monsoon result checked:** in the validation seasons of 2022 and 2023 the model was better than corrected CAMS by 25 % (24 h), 19 % (48 h) and 16 % (72 h). So the weak result comes from one test season. These years were used to choose the model, so this is weaker evidence.
+- **Peaks:** the error in hours above 225 µg/m³ grows from 36 µg/m³ at 1 h to 108 at 72 h. Uncertainty is a likely cause, not proven.
+- One sentence for each of these two points was added to the Results (4.3 and 4.4).
+- The final test was not run again. All numbers come from saved predictions and tables.
+- [ ] Fardin reads and corrects the Discussion.
