@@ -166,7 +166,10 @@ Checked on the official pages on 2026-12-22. Dates and fees change, so check aga
 | [ICDRET 2027](https://icdret.uiu.ac.bd/), Dhaka, 26 to 28 June 2027 | Weak: renewable energy | Deadline 1 Mar 2027, up to 6 pages, IEEE format |
 | [ICEEICT 2027](https://iceeict.mist.ac.bd/), Dhaka | Closed | Deadline was 10 Nov 2026 |
 
-**Suggestion:** send a full paper to *Air Quality, Atmosphere & Health* or *Environmental Data Science*.
+**Chosen on 2026-12-23 (a supervisor may change it):** a journal, *Air Quality, Atmosphere & Health*. Its
+[rules](https://link.springer.com/journal/11869/submission-guidelines): Word file, abstract of 150 to 250 words, 4 to 6 keywords, citations by name and
+year, at most three heading levels, "Statements and Declarations" after the references. Use of an AI model must be
+described in the Methods; only AI copy editing of human-written text is exempt. Second choice: *Environmental Data Science*.
 IDAA is possible, but about a week is short for a first paper. The same paper cannot be sent to two places at once.
 
 ## Figures and tables
@@ -179,6 +182,8 @@ Make them again with `python -m openwindow.paper`. PNG (300 dpi) and PDF are in 
 4. `fig4_skill_by_season`: error removed against corrected CAMS, by season
 
 ## References
+
+0. Razib, Nayeem, Hossain, Majumder (2020). *Bangladesh J. Sci. Ind. Res.* 55(2), 89–98. Names the instrument (BAM-1020, embassy roof). https://doi.org/10.3329/bjsir.v55i2.47629
 
 1. Shahriar et al. (2021). *Atmosphere* 12(1), 100. https://doi.org/10.3390/atmos12010100
 2. Afrin, Islam, Ahmed (2021). *Aerosol and Air Quality Research* 21(4), 200371. https://doi.org/10.4209/aaqr.2020.07.0371

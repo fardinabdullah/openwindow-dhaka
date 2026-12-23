@@ -342,4 +342,13 @@ One short entry per phase: date, what was done, key results, open questions.
 
 - `paper/guide_data_section.md`: plan for six paragraphs, checked facts, one example. Fardin writes the text.
 - Found while checking: Dhaka lies almost exactly between two CAMS grid points. We use the nearest (north). Added to the limits.
-- [ ] Paragraph 1 (the monitor and the record).
+- [x] Paragraph 1 (the monitor and the record).
+
+## 2026-12-23 — Paper: manuscript started
+
+- Target: a journal, *Air Quality, Atmosphere & Health*. The Word file follows its author rules.
+- `paper/draft/manuscript.docx`: title page, all headings, declarations, and portion 1 (Data, about 900 words, Fig. 1, Table 1). It is not in Git, because this repository is public and the paper is not published. **Keep a backup.**
+- Written by the AI assistant at Fardin's request. The journal wants this stated in the Methods: a draft sentence is in Section 3.1.
+- Source found for the instrument (BAM-1020): Razib et al. 2020.
+- [ ] Fardin reads and corrects portion 1.
+- [ ] Portion 2 Methods, 3 Results, 4 Introduction, 5 Discussion and Conclusions, then the abstract.

@@ -20,7 +20,7 @@ Three habits:
 - 1 March 2016 to 24 March 2025. The public feed then stopped.
 - After cleaning: 79,458 hours, 75,356 with a value; 4,102 missing (5.2 %).
 - Mean 92.8, median 65, 5th to 95th percentile 15 to 251 µg/m³.
-- **Look up and cite:** the instrument (our notes say BAM-1020) and the exact position of the monitor.
+- Instrument: BAM-1020 on the embassy roof, cite Razib et al. (2020). Exact coordinates: not found.
 
 ### 2. The clock errors (your most original paragraph)
 - Clue: six time labels appeared twice, with *different* readings. So they were not copies.

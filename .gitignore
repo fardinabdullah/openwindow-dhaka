@@ -25,3 +25,6 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Unpublished manuscript: stays on this computer until the author decides
+paper/draft/
