@@ -113,14 +113,14 @@ CAMS in winter, pre-monsoon and monsoon at 24 to 72 h. After the monsoon: 10 % a
 **5.3 Range, categories, peaks.** The 80 % range held 79 to 82 % of the hours (74 to 76 % after the
 monsoon). Right AQI category at 24 h: 57 %. Above 225 µg/m³ the 24 h forecast is about 100 too low.
 
-**5.4 Leakage experiment** (validation year 2022, 24 h):
+**5.4 Leakage experiment** (validation years 2021 to 2023, `python -m openwindow.leakage`), MAE:
 
-| Weather used | MAE |
-|---|---|
-| Observed, in training and use (leakage) | 26.3 |
-| Simulated forecasts in both (ours) | 28.1 |
-| No weather | 28.6 |
-| Observed in training, forecasts in use | 31.5 |
+| Weather used | 24 h | 48 h | 72 h |
+|---|---|---|---|
+| Observed, in training and use (leakage) | 28.4 | 30.1 | 30.8 |
+| Simulated forecasts in both (ours) | 29.7 | 32.4 | 32.8 |
+| No weather | 30.8 | 33.5 | 34.8 |
+| Observed in training, forecasts in use | 34.8 | 38.3 | 40.0 |
 
 A study that uses observed weather looks better on paper, but its model would be worse in real use.
 
@@ -135,7 +135,8 @@ A study that uses observed weather looks better on paper, but its model would be
 5. The test has only one post-monsoon season.
 6. The model is about 12 µg/m³ too low on average at 24 h and misses peaks, which matter most for health.
 7. AQI categories are made for 24-hour means. We apply them to single hours.
-8. The record ended in March 2025. The app uses another model, without live PM2.5, so the test results
+8. The dates of Eid are set by the moon and can move by one day. We used the actual dates as an input.
+9. The record ended in March 2025. The app uses another model, without live PM2.5, so the test results
    do **not** describe the app.
 
 ## 7. Conclusion

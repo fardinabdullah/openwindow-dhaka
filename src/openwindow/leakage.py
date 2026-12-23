@@ -76,7 +76,9 @@ def main() -> None:
     table = pd.concat([by_year.reset_index(), whole.reset_index()]).sort_values(
         "horizon", kind="stable"
     )
-    table.round(2).to_csv(RESULTS / "validation_weather_leakage.csv", index=False)
+    table.round(2).to_csv(
+        RESULTS / "validation_weather_leakage.csv", index=False, lineterminator="\n"
+    )
     print(table.round(2).to_string(index=False))
 
 

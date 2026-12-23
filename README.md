@@ -96,6 +96,7 @@ Do the analysis again:
 python -m openwindow.collect history     # download all past data, about 20 MB
 python -m openwindow.clean               # clean hourly tables
 python -m openwindow.evaluate validate   # train and score on 2021 to 2023
+python -m openwindow.leakage             # why training on observed weather is a mistake
 python -m openwindow.paper               # figures and tables of the paper
 ```
 

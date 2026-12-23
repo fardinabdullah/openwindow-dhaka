@@ -351,4 +351,13 @@ One short entry per phase: date, what was done, key results, open questions.
 - Written by the AI assistant at Fardin's request. The journal wants this stated in the Methods: a draft sentence is in Section 3.1.
 - Source found for the instrument (BAM-1020): Razib et al. 2020.
 - [ ] Fardin reads and corrects portion 1.
-- [ ] Portion 2 Methods, 3 Results, 4 Introduction, 5 Discussion and Conclusions, then the abstract.
+- [x] Portion 2 Methods.
+- [ ] Portion 3 Results, 4 Introduction, 5 Discussion and Conclusions, then the abstract.
+
+## 2026-12-23 — Paper: Methods written, leakage experiment repeatable
+
+- Methods in the Word file: about 1,300 words, 9 short parts, Table 2, two equations. Every setting was taken from the code.
+- **Problem found:** the weather leakage experiment had no saved code and used only 2022. New `src/openwindow/leakage.py` repeats it on 2021 to 2023 for 24, 48 and 72 h. The final test period was not used.
+- Average error at 24 h: observed weather in both 28.4 (not possible in practice), ours 29.7, no weather 30.8, trained on observed weather but used with forecasts 34.8. Same order as before.
+- New small limit: the exact Eid date is not known days in advance.
+- [ ] Fardin reads and corrects the Methods.

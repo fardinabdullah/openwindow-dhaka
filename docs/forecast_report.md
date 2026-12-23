@@ -101,16 +101,19 @@ The model needs weather *forecasts*. Real past forecasts of wind and rain only s
 
 So for the years before 2024 we **simulate** forecasts. From a later period (April 2025 to December
 2026, weather only) we learn the habits and errors of real forecasts, and add them to the
-past weather. In an early check on 2022, 24 hours ahead:
+past weather. To see what this changes, we trained the same model on different weather and scored it on the
+validation years 2021 to 2023 (`python -m openwindow.leakage`, [table](results/validation_weather_leakage.csv)):
 
-| Weather used | Error (µg/m³) |
-|---|---|
-| Observed weather in training and use (cheating) | 26.3 |
-| **Simulated forecasts in training and use (our choice)** | **28.1** |
-| No weather | 28.6 |
-| Observed weather in training, simulated forecasts in use | 31.5 |
+| Weather used: average error in µg/m³ | 24 h | 48 h | 72 h |
+|---|---|---|---|
+| Observed weather in training and use (cheating) | 28.4 | 30.1 | 30.8 |
+| **Simulated forecasts in training and use (our choice)** | **29.7** | **32.4** | **32.8** |
+| No weather | 30.8 | 33.5 | 34.8 |
+| Observed weather in training, simulated forecasts in use | 34.8 | 38.3 | 40.0 |
 
 The last row is a useful lesson: training on perfect weather gives a *worse* model than using no weather.
+Part of this is because the forecast model has its own habits (for example stronger wind than ERA5).
+A first quick check, on 2022 only, showed the same order.
 In the final test the model used real past forecasts. They start on 19 January 2024, so for the
 first days of the test it had no weather input.
 
