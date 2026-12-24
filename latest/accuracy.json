@@ -1,27 +1,27 @@
 {
- "days": 2,
+ "days": 3,
  "since": "2026-12-22",
- "until": "2026-12-23",
+ "until": "2026-12-24",
  "by_lead_day": [
   {
    "lead_day": 1,
-   "hours": 5,
-   "days": 2,
-   "ours": 48.3,
-   "cams": 89.8,
-   "usual": 41.4,
-   "bias": 40.5,
-   "in_range": 0.8,
-   "same_category": 0.4
+   "hours": 10,
+   "days": 3,
+   "ours": 40.1,
+   "cams": 117.5,
+   "usual": 56.1,
+   "bias": 12.4,
+   "in_range": 0.9,
+   "same_category": 0.6
   },
   {
    "lead_day": 2,
-   "hours": 1,
-   "days": 1,
-   "ours": 19.2,
-   "cams": 57.9,
-   "usual": 42.8,
-   "bias": 19.2,
+   "hours": 6,
+   "days": 2,
+   "ours": 22.5,
+   "cams": 99.3,
+   "usual": 66.1,
+   "bias": 9.1,
    "in_range": 1.0,
    "same_category": 1.0
   }
