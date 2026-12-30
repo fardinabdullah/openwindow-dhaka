@@ -5,36 +5,36 @@
  "by_lead_day": [
   {
    "lead_day": 1,
-   "hours": 42,
+   "hours": 43,
    "days": 9,
-   "ours": 38.7,
-   "cams": 109.1,
-   "usual": 53.8,
-   "bias": 1.6,
-   "in_range": 0.9,
+   "ours": 38.2,
+   "cams": 108.3,
+   "usual": 53.4,
+   "bias": 1.2,
+   "in_range": 0.91,
    "same_category": 0.67
   },
   {
    "lead_day": 2,
-   "hours": 38,
+   "hours": 39,
    "days": 8,
-   "ours": 39.3,
-   "cams": 94.4,
-   "usual": 54.2,
-   "bias": 6.6,
+   "ours": 38.6,
+   "cams": 93.8,
+   "usual": 53.7,
+   "bias": 6.1,
    "in_range": 0.92,
-   "same_category": 0.61
+   "same_category": 0.62
   },
   {
    "lead_day": 3,
-   "hours": 33,
+   "hours": 34,
    "days": 7,
-   "ours": 41.6,
+   "ours": 41.0,
    "cams": 80.8,
-   "usual": 51.8,
-   "bias": 12.0,
+   "usual": 51.4,
+   "bias": 11.1,
    "in_range": 0.94,
-   "same_category": 0.58
+   "same_category": 0.59
   }
  ]
 }
